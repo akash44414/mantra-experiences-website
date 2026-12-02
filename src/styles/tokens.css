@@ -1,0 +1,92 @@
+/* ==========================================================================
+   MANTRA EXPERIENCES LLP — DESIGN SYSTEM TOKENS
+   Tagline: Travel New Path.
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --color-navy: #142b3a;
+  --color-navy-deep: #0d1e29;
+  --color-navy-soft: #1b384b;
+  --color-royal: #1764a5;
+  --color-royal-light: #2278bf;
+  --color-orange: #f28b18;
+  --color-orange-hover: #da780c;
+  --color-ivory: #f8f6f0;
+  --color-ivory-warm: #f2eee4;
+  --color-white: #ffffff;
+  --color-charcoal: #252b30;
+  --color-muted: #737b80;
+  --color-border: rgba(20, 43, 58, 0.12);
+  --color-border-strong: rgba(20, 43, 58, 0.22);
+  --color-border-light: rgba(248, 246, 240, 0.18);
+
+  /* Category Highlight Accents */
+  --cat-domestic: #1764a5;      /* Royal Blue */
+  --cat-domestic-bg: rgba(23, 100, 165, 0.09);
+  --cat-outbound: #0e7478;      /* Deep Oceanic Teal */
+  --cat-outbound-bg: rgba(14, 116, 120, 0.09);
+  --cat-inbound: #e0780b;       /* Warm Saffron Orange */
+  --cat-inbound-bg: rgba(242, 139, 24, 0.11);
+  --cat-wedding: #a63d55;       /* Royal Crimson Rose */
+  --cat-wedding-bg: rgba(166, 61, 85, 0.09);
+  --cat-mice: #35508e;          /* Executive Indigo */
+  --cat-mice-bg: rgba(53, 80, 142, 0.09);
+  --cat-nature: #1e6b52;        /* Himalayan Emerald */
+  --cat-nature-bg: rgba(30, 107, 82, 0.09);
+
+  /* Semantic Aliases */
+  --bg-page: var(--color-ivory);
+  --bg-surface: var(--color-white);
+  --bg-dark: var(--color-navy);
+  --text-primary: var(--color-charcoal);
+  --text-heading: var(--color-navy);
+  --text-muted: var(--color-muted);
+  --text-on-dark: var(--color-ivory);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-md: 1.125rem;     /* 18px */
+  --text-lg: clamp(1.25rem, 1.5vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 2.2vw, 2.125rem);
+  --text-2xl: clamp(2rem, 3.2vw, 3rem);
+  --text-3xl: clamp(2.5rem, 4.4vw, 4rem);
+  --text-hero: clamp(2.75rem, 5.4vw, 5.15rem);
+
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --container-narrow: 980px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-py: clamp(4.25rem, 7vw, 7rem);
+  --section-py-sm: clamp(2.75rem, 4.5vw, 4.5rem);
+
+  /* Radii & Elevation — Architectural & Editorial */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  --shadow-subtle: 0 4px 20px rgba(20, 43, 58, 0.06);
+  --shadow-card: 0 12px 36px rgba(20, 43, 58, 0.09);
+  --shadow-elevated: 0 24px 64px rgba(13, 30, 41, 0.22);
+
+  /* Transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 380ms;
+  --duration-slow: 700ms;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-header: 90;
+  --z-dropdown: 95;
+  --z-drawer: 100;
+  --z-modal: 120;
+}

@@ -1,0 +1,509 @@
+.enquiry-shell {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  box-shadow: var(--shadow-card);
+}
+
+.enquiry-shell--compact {
+  box-shadow: none;
+  border: none;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+/* Progress Bar */
+.enquiry-progress {
+  position: relative;
+  margin-bottom: 2.25rem;
+}
+
+.enquiry-progress__track {
+  position: absolute;
+  top: 15px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background-color: var(--color-border);
+  z-index: 0;
+}
+
+.enquiry-progress__fill {
+  height: 100%;
+  background-color: var(--color-orange);
+  transition: width 0.35s var(--ease-editorial);
+}
+
+.enquiry-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+  z-index: 1;
+}
+
+.enquiry-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.enquiry-step__dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.enquiry-step.is-active .enquiry-step__dot {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-ivory);
+  box-shadow: 0 0 0 4px rgba(242, 139, 24, 0.2);
+}
+
+.enquiry-step.is-complete .enquiry-step__dot {
+  background-color: var(--color-orange);
+  border-color: var(--color-orange);
+  color: var(--color-white);
+}
+
+.enquiry-step__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.enquiry-step.is-active .enquiry-step__label {
+  color: var(--color-navy);
+}
+
+/* Panel Header */
+.enquiry-panel__head {
+  margin-bottom: 1.75rem;
+}
+
+.enquiry-panel__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+  color: var(--color-navy);
+  margin-top: 0.45rem;
+}
+
+.enquiry-panel__sub {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+/* Step 1 Journey Grid */
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.journey-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 1.15rem 1.15rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-ivory);
+  text-align: left;
+  border-radius: var(--radius-xs);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.journey-option:hover {
+  border-color: var(--color-royal);
+  background-color: var(--color-white);
+}
+
+.journey-option.is-selected {
+  border-color: var(--color-navy);
+  background-color: var(--color-white);
+  box-shadow: inset 3px 0 0 var(--color-orange);
+}
+
+.journey-option__icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(23, 100, 165, 0.09);
+  color: var(--color-royal);
+  border-radius: 6px;
+  transition:
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.journey-option:hover .journey-option__icon {
+  transform: scale(1.1) translateY(-2px);
+}
+
+.journey-option.is-selected .journey-option__icon {
+  background-color: var(--color-navy);
+  color: var(--color-orange);
+}
+
+.journey-option__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.journey-option__body strong {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.journey-option__body span {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.journey-option__check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.journey-option.is-selected .journey-option__check {
+  background-color: var(--color-orange);
+  border-color: var(--color-orange);
+  color: var(--color-white);
+}
+
+/* Step 2 & 3 Form Fields */
+.enquiry-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+}
+
+.field label .req {
+  color: var(--color-orange);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  font-size: 0.95rem;
+  color: var(--color-charcoal);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-royal);
+  background-color: var(--color-white);
+}
+
+.field-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.field-chip {
+  padding: 0.32rem 0.7rem;
+  font-size: 0.76rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  border-radius: var(--radius-pill);
+  transition: all 0.2s ease;
+}
+
+.field-chip:hover,
+.field-chip.is-active {
+  background-color: var(--color-navy);
+  color: var(--color-ivory);
+  border-color: var(--color-navy);
+}
+
+.field--checkbox {
+  margin-top: 0.25rem;
+}
+
+.checkbox-label {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.65rem;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 400 !important;
+  font-size: 0.92rem !important;
+  cursor: pointer;
+}
+
+.checkbox-label input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-orange);
+  flex-shrink: 0;
+}
+
+.field-error,
+.enquiry-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: #b42318;
+  margin-top: 0.25rem;
+}
+
+.enquiry-error {
+  margin-top: 1rem;
+}
+
+/* Step 4 Review */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.review-card {
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+}
+
+.review-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+}
+
+.review-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-royal);
+}
+
+.review-edit-btn:hover {
+  color: var(--color-orange);
+}
+
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+  margin: 0;
+}
+
+.review-list__full {
+  grid-column: 1 / -1;
+}
+
+.review-list dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.review-list dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  word-break: break-word;
+}
+
+.review-dispatch {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.review-dispatch__notice {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  margin-bottom: 1rem;
+}
+
+.review-dispatch__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Controls */
+.enquiry-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.enquiry-controls__hint {
+  font-size: 0.86rem;
+  color: var(--color-muted);
+}
+
+.enquiry-controls__hint a {
+  color: var(--color-navy);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Confirmation */
+.enquiry-confirmation {
+  text-align: left;
+}
+
+.enquiry-confirmation__badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(242, 139, 24, 0.14);
+  color: var(--color-orange);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.enquiry-confirmation__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  color: var(--color-navy);
+  margin-top: 0.4rem;
+}
+
+.enquiry-confirmation__copy {
+  color: var(--color-muted);
+  margin-top: 0.65rem;
+  max-width: 62ch;
+}
+
+.enquiry-confirmation__preview {
+  margin: 1.35rem 0;
+  padding: 1rem 1.15rem;
+  background-color: var(--color-ivory);
+  border: 1px solid var(--color-border);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.enquiry-confirmation__preview pre {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  color: var(--color-charcoal);
+}
+
+.enquiry-confirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.enquiry-confirmation__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.enquiry-text-btn {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-royal);
+  text-decoration: underline;
+}
+
+.enquiry-text-btn:hover {
+  color: var(--color-orange);
+}
+
+@media (max-width: 768px) {
+  .journey-grid,
+  .enquiry-form-grid,
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiry-step__label {
+    font-size: 0.64rem;
+  }
+
+  .enquiry-controls {
+    flex-wrap: wrap;
+  }
+}

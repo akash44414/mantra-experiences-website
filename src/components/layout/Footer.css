@@ -1,0 +1,201 @@
+.site-footer {
+  background-color: var(--color-navy);
+  color: rgba(248, 246, 240, 0.84);
+  padding-top: clamp(4rem, 6vw, 5.5rem);
+  padding-bottom: 2.25rem;
+  border-top: 3px solid var(--color-orange);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr 0.95fr 1.2fr;
+  gap: clamp(2rem, 3.5vw, 3.25rem);
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.footer-brand__desc {
+  margin-top: 1.15rem;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: rgba(248, 246, 240, 0.72);
+  max-width: 36ch;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ivory);
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-social a:hover {
+  transform: translateY(-3px) scale(1.06);
+  background-color: var(--color-orange);
+  border-color: var(--color-orange);
+  color: var(--color-white);
+}
+
+.footer-social a.footer-social--ig:hover {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+  border-color: transparent;
+}
+
+.footer-social a.footer-social--fb:hover {
+  background-color: #1877f2;
+  border-color: #1877f2;
+}
+
+.footer-social a.footer-social--li:hover {
+  background-color: #0a66c2;
+  border-color: #0a66c2;
+}
+
+.footer-social a.footer-social--wa:hover {
+  background-color: #25d366;
+  border-color: #25d366;
+}
+
+.footer-col h4 {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+  margin-bottom: 1.15rem;
+}
+
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-col ul a {
+  font-size: 0.92rem;
+  color: rgba(248, 246, 240, 0.82);
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer-col ul a:hover {
+  color: var(--color-white);
+  padding-left: 4px;
+}
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+}
+
+.footer-contact-item svg {
+  color: var(--color-orange);
+  flex-shrink: 0;
+  margin-top: 0.22rem;
+}
+
+.footer-contact-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.footer-contact-item a:hover {
+  color: var(--color-orange);
+}
+
+.footer-plan-btn {
+  margin-top: 1.25rem;
+}
+
+.footer-offices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.footer-office-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border-light);
+  padding: 1.15rem 1.35rem;
+}
+
+.footer-office-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-ivory);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footer-office-card__head svg {
+  color: var(--color-orange);
+}
+
+.footer-office-card p {
+  font-size: 0.88rem;
+  color: rgba(248, 246, 240, 0.72);
+  margin-top: 0.4rem;
+}
+
+.footer-office-card a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.84rem;
+  color: rgba(248, 246, 240, 0.62);
+}
+
+@media (max-width: 1024px) {
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-top,
+  .footer-offices {
+    grid-template-columns: 1fr;
+  }
+}
