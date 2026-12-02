@@ -53,11 +53,16 @@ class ErrorBoundary extends React.Component {
   }
 }
 
+const routerBase =
+  import.meta.env.BASE_URL === '/'
+    ? '/'
+    : import.meta.env.BASE_URL.replace(/\/+$/, '');
+
 export default function App() {
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
-        <BrowserRouter>
+        <BrowserRouter basename={routerBase}>
           <EnquiryProvider>
             <SiteLayout>
               <Routes>
