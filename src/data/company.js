@@ -67,7 +67,17 @@ export const COMPANY = {
     facebook: 'https://www.facebook.com/mantraexperiences/',
     linkedin: 'https://www.linkedin.com/company/mantra-experiences-llp/',
   },
-  // Configurable placeholders: populate only with verified leadership profiles or genuine client testimonials.
+  founder: {
+    name: 'NITIN RASTOGI',
+    designation: 'FOUNDER',
+    descriptor: 'TRAVEL ENTREPRENEUR | FOUNDER | EXPERIENCES & HOSPITALITY',
+    bioParagraphs: [
+      'Nitin Rastogi is the Founder of Mantra Experiences LLP, bringing a business-driven vision to the world of travel and experiences. His approach centres on understanding the unique expectations of every traveller and transforming them into thoughtfully curated journeys.',
+      "With a focus on personalized travel solutions, seamless coordination, and lasting client relationships, he leads the company's vision across domestic and international travel, destination experiences, and corporate MICE solutions.",
+      'Under his leadership vision, Mantra Experiences aims to make every journey more meaningful through attention to detail, dependable service, and a commitment to customer satisfaction.',
+    ],
+  },
+  // Verified testimonials live in src/data/testimonials.js
   leadership: [],
   testimonials: [],
 };

@@ -7,6 +7,7 @@ import SafeImage from '../components/common/SafeImage';
 import Reveal from '../components/common/Reveal';
 import CtaBanner from '../components/common/CtaBanner';
 import DestinationCard from '../components/common/DestinationCard';
+import TestimonialsSection from '../components/common/TestimonialsSection';
 import { COMPANY } from '../data/company';
 import { DOMESTIC_DESTINATIONS } from '../data/destinationsDomestic';
 import { OUTBOUND_DESTINATIONS } from '../data/destinationsOutbound';
@@ -553,23 +554,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 12. TESTIMONIALS (Rendered only when genuine verified testimonials exist) */}
-      {COMPANY.testimonials.length > 0 && (
-        <section className="section section--ivory">
-          <div className="container">
-            <span className="eyebrow">Client Voices</span>
-            <h2 className="section-title">Words from our travellers.</h2>
-            <div className="why-grid">
-              {COMPANY.testimonials.map((t, i) => (
-                <blockquote key={i} className="why-card">
-                  <p>“{t.quote}”</p>
-                  <footer>— {t.author}</footer>
-                </blockquote>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* 12. TESTIMONIALS (Modular component reading src/data/testimonials.js; hides grid if empty) */}
+      <TestimonialsSection surface="ivory" />
 
       {/* 13. PREMIUM ENQUIRY CTA */}
       <CtaBanner />

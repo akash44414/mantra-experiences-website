@@ -190,10 +190,10 @@ export default function Header({ hasDarkHero = true }) {
             Meetings &amp; Incentive
           </NavLink>
           <NavLink to="/about" className="desktop-nav__link">
-            About
+            About Us
           </NavLink>
           <NavLink to="/contact" className="desktop-nav__link">
-            Contact
+            Contact Us
           </NavLink>
         </nav>
 
