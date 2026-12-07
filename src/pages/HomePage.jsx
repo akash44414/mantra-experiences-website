@@ -9,6 +9,7 @@ import CtaBanner from '../components/common/CtaBanner';
 import DestinationCard from '../components/common/DestinationCard';
 import TestimonialsSection from '../components/common/TestimonialsSection';
 import { COMPANY } from '../data/company';
+import { buildCanonicalUrl } from '../config/site';
 import { DOMESTIC_DESTINATIONS } from '../data/destinationsDomestic';
 import { OUTBOUND_DESTINATIONS } from '../data/destinationsOutbound';
 import { INBOUND_COUNTRIES } from '../data/destinationsInbound';
@@ -117,7 +118,7 @@ export default function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'TravelAgency',
     name: COMPANY.name,
-    url: COMPANY.domain,
+    url: buildCanonicalUrl('/'),
     telephone: COMPANY.phones.primary,
     email: COMPANY.emails.primary,
     sameAs: [COMPANY.social.instagram, COMPANY.social.facebook, COMPANY.social.linkedin],

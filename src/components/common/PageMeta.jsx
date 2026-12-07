@@ -1,68 +1,51 @@
-import React, { useEffect } from 'react';
+import React from 'react';
+import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
+import { buildCanonicalUrl } from '../../config/site';
 import { COMPANY } from '../../data/company';
 
-function upsertMeta(attribute, key, content) {
-  if (!content) return;
-  let tag = document.head.querySelector(`meta[${attribute}="${key}"]`);
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute(attribute, key);
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute('content', content);
-}
-
 /**
- * Updates document title, meta description, Open Graph tags, canonical URL, and JSON-LD structured data.
+ * Reusable SEO component powered by react-helmet-async.
+ * Builds self-referencing canonical and og:url from SITE_URL + current route
+ * (matching sitemap.xml trailing-slash rules).
  */
 export default function PageMeta({
   title,
   description,
-  path = '/',
+  path,
   image,
   structuredData = null,
+  noIndex = false,
 }) {
-  useEffect(() => {
-    const fullTitle = title
-      ? `${title} | ${COMPANY.name}`
-      : `${COMPANY.name} — ${COMPANY.tagline}`;
-    document.title = fullTitle;
+  const { pathname } = useLocation();
+  const fullTitle = title
+    ? `${title} | ${COMPANY.name}`
+    : `${COMPANY.name} — ${COMPANY.tagline}`;
 
-    const metaDesc =
-      description ||
-      'Mantra Experiences LLP crafts bespoke domestic, inbound, and international journeys, luxury destination weddings, and corporate meetings & incentive programmes.';
+  const metaDesc =
+    description ||
+    'Mantra Experiences LLP crafts bespoke domestic, inbound, and international journeys, luxury destination weddings, and corporate meetings & incentive programmes.';
 
-    upsertMeta('name', 'description', metaDesc);
-    upsertMeta('property', 'og:title', fullTitle);
-    upsertMeta('property', 'og:description', metaDesc);
-    upsertMeta('property', 'og:type', 'website');
-    upsertMeta('property', 'og:url', `${COMPANY.domain}${path}`);
-    if (image) {
-      upsertMeta('property', 'og:image', image);
-    }
+  const canonicalUrl = buildCanonicalUrl(path || pathname);
 
-    let canonical = document.head.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', `${COMPANY.domain}${path}`);
-
-    const scriptId = 'mantra-structured-data';
-    const existingScript = document.getElementById(scriptId);
-    if (existingScript) {
-      existingScript.remove();
-    }
-
-    if (structuredData) {
-      const script = document.createElement('script');
-      script.id = scriptId;
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify(structuredData);
-      document.head.appendChild(script);
-    }
-  }, [title, description, path, image, structuredData]);
-
-  return null;
+  return (
+    <Helmet>
+      <title>{fullTitle}</title>
+      <meta name="description" content={metaDesc} />
+      {noIndex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : (
+        <link rel="canonical" href={canonicalUrl} />
+      )}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={COMPANY.name} />
+      <meta property="og:title" content={fullTitle} />
+      <meta property="og:description" content={metaDesc} />
+      <meta property="og:url" content={canonicalUrl} />
+      {image && <meta property="og:image" content={image} />}
+      {structuredData && (
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+      )}
+    </Helmet>
+  );
 }

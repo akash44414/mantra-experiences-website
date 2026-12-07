@@ -5,7 +5,7 @@ import PageMeta from '../components/common/PageMeta';
 export default function NotFoundPage() {
   return (
     <>
-      <PageMeta title="Page Not Found" path="/404" />
+      <PageMeta title="Page Not Found" noIndex />
       <section className="contact-hero-plain">
         <div className="container">
           <span className="eyebrow">404 — Route Not Found</span>

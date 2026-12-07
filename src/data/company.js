@@ -1,8 +1,10 @@
+import { SITE_URL } from '../config/site';
+
 export const COMPANY = {
   name: 'Mantra Experiences LLP',
   shortName: 'Mantra Experiences',
   tagline: 'Travel New Path.',
-  domain: 'https://mantraxp.com',
+  domain: SITE_URL,
   phones: {
     primary: '+91 70423 79789',
     primaryRaw: '917042379789',

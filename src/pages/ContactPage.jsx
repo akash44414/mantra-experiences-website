@@ -14,6 +14,7 @@ import PageMeta from '../components/common/PageMeta';
 import Reveal from '../components/common/Reveal';
 import MultiStepEnquiry from '../components/enquiry/MultiStepEnquiry';
 import { COMPANY } from '../data/company';
+import { buildCanonicalUrl } from '../config/site';
 import './SpecialtyPages.css';
 
 export default function ContactPage() {
@@ -23,7 +24,7 @@ export default function ContactPage() {
     name: COMPANY.name,
     telephone: COMPANY.phones.primary,
     email: COMPANY.emails.primary,
-    url: `${COMPANY.domain}/contact`,
+    url: buildCanonicalUrl('/contact'),
     department: COMPANY.offices.map((o) => ({
       '@type': 'LocalBusiness',
       name: `${COMPANY.name} — ${o.label}`,

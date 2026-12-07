@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig } from 'framer-motion';
 import { EnquiryProvider } from './context/EnquiryContext';
 import SiteLayout from './components/layout/SiteLayout';
@@ -61,26 +62,28 @@ const routerBase =
 export default function App() {
   return (
     <ErrorBoundary>
-      <MotionConfig reducedMotion="user">
-        <BrowserRouter basename={routerBase}>
-          <EnquiryProvider>
-            <SiteLayout>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/domestic" element={<DomesticPage />} />
-                <Route path="/outbound" element={<OutboundPage />} />
-                <Route path="/inbound" element={<InboundPage />} />
-                <Route path="/destination-weddings" element={<DestinationWeddingsPage />} />
-                <Route path="/meetings-incentive" element={<MeetingsIncentivePage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/destinations/:category/:slug" element={<DestinationDetailPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
-            </SiteLayout>
-          </EnquiryProvider>
-        </BrowserRouter>
-      </MotionConfig>
+      <HelmetProvider>
+        <MotionConfig reducedMotion="user">
+          <BrowserRouter basename={routerBase}>
+            <EnquiryProvider>
+              <SiteLayout>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/domestic" element={<DomesticPage />} />
+                  <Route path="/outbound" element={<OutboundPage />} />
+                  <Route path="/inbound" element={<InboundPage />} />
+                  <Route path="/destination-weddings" element={<DestinationWeddingsPage />} />
+                  <Route path="/meetings-incentive" element={<MeetingsIncentivePage />} />
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/destinations/:category/:slug" element={<DestinationDetailPage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+              </SiteLayout>
+            </EnquiryProvider>
+          </BrowserRouter>
+        </MotionConfig>
+      </HelmetProvider>
     </ErrorBoundary>
   );
 }
