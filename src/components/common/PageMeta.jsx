@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
-import { buildCanonicalUrl } from '../../config/site';
+import { buildCanonicalUrl, DEFAULT_OG_IMAGE } from '../../config/site';
 import { COMPANY } from '../../data/company';
 
 /**
@@ -24,9 +24,10 @@ export default function PageMeta({
 
   const metaDesc =
     description ||
-    'Mantra Experiences LLP crafts bespoke domestic, inbound, and international journeys, luxury destination weddings, and corporate meetings & incentive programmes.';
+    'From journeys across India to extraordinary experiences around the world, we bring thoughtfully curated travel experiences to life.';
 
   const canonicalUrl = buildCanonicalUrl(path || pathname);
+  const ogImage = image || DEFAULT_OG_IMAGE;
 
   return (
     <Helmet>
@@ -42,7 +43,8 @@ export default function PageMeta({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={metaDesc} />
       <meta property="og:url" content={canonicalUrl} />
-      {image && <meta property="og:image" content={image} />}
+      <meta property="og:image" content={ogImage} />
+      <meta name="twitter:card" content="summary_large_image" />
       {structuredData && (
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       )}

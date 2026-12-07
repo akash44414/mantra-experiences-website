@@ -133,9 +133,8 @@ export default function HomePage() {
     <>
       <PageMeta
         title=""
-        description="Mantra Experiences LLP — Travel New Path. Curated domestic, outbound, and inbound journeys, luxury destination weddings, and corporate meetings & incentive travel."
+        description="From journeys across India to extraordinary experiences around the world, we bring thoughtfully curated travel experiences to life."
         path="/"
-        image={HERO_MEDIA.homeHero}
         structuredData={orgSchema}
       />
 

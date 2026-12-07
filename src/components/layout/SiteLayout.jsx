@@ -22,7 +22,7 @@ export default function SiteLayout({ children, hasDarkHero = true }) {
       <motion.main
         id="main-content"
         key={location.pathname}
-        initial={shouldReduceMotion ? false : { opacity: 0 }}
+        initial={false}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >

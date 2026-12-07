@@ -6,6 +6,8 @@ export const SITE_URL = (
   import.meta.env.VITE_SITE_URL || 'https://www.themantraexperiences.com'
 ).replace(/\/+$/, '');
 
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+
 /**
  * Builds a normalized self-referencing canonical URL matching sitemap.xml
  * (trailing slash only on root '/', no trailing slash on sub-routes).

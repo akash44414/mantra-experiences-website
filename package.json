@@ -6,7 +6,7 @@
   "description": "Official multi-page website for Mantra Experiences LLP — Travel New Path.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "build:gh": "vite build --mode github-pages",
     "preview": "vite preview"
   },

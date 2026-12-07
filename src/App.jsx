@@ -59,31 +59,37 @@ const routerBase =
     ? '/'
     : import.meta.env.BASE_URL.replace(/\/+$/, '');
 
-export default function App() {
+export function AppContent() {
   return (
     <ErrorBoundary>
-      <HelmetProvider>
-        <MotionConfig reducedMotion="user">
-          <BrowserRouter basename={routerBase}>
-            <EnquiryProvider>
-              <SiteLayout>
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/domestic" element={<DomesticPage />} />
-                  <Route path="/outbound" element={<OutboundPage />} />
-                  <Route path="/inbound" element={<InboundPage />} />
-                  <Route path="/destination-weddings" element={<DestinationWeddingsPage />} />
-                  <Route path="/meetings-incentive" element={<MeetingsIncentivePage />} />
-                  <Route path="/about" element={<AboutPage />} />
-                  <Route path="/contact" element={<ContactPage />} />
-                  <Route path="/destinations/:category/:slug" element={<DestinationDetailPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-              </SiteLayout>
-            </EnquiryProvider>
-          </BrowserRouter>
-        </MotionConfig>
-      </HelmetProvider>
+      <MotionConfig reducedMotion="user">
+        <EnquiryProvider>
+          <SiteLayout>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/domestic" element={<DomesticPage />} />
+              <Route path="/outbound" element={<OutboundPage />} />
+              <Route path="/inbound" element={<InboundPage />} />
+              <Route path="/destination-weddings" element={<DestinationWeddingsPage />} />
+              <Route path="/meetings-incentive" element={<MeetingsIncentivePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/destinations/:category/:slug" element={<DestinationDetailPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </SiteLayout>
+        </EnquiryProvider>
+      </MotionConfig>
     </ErrorBoundary>
+  );
+}
+
+export default function App() {
+  return (
+    <HelmetProvider>
+      <BrowserRouter basename={routerBase}>
+        <AppContent />
+      </BrowserRouter>
+    </HelmetProvider>
   );
 }
