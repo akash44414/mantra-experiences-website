@@ -13,6 +13,21 @@ const FALLBACK_SVG =
     </svg>`
   );
 
+export function resolveAssetSrc(src) {
+  if (!src || typeof src !== 'string') return src;
+  const trimmed = src.trim();
+  if (!trimmed) return '';
+  if (/^(data:|blob:|https?:|\/\/)/i.test(trimmed)) return trimmed;
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  if (trimmed.startsWith('/')) {
+    if (base && (trimmed === base || trimmed.startsWith(`${base}/`))) {
+      return trimmed;
+    }
+    return `${base}${trimmed}`;
+  }
+  return `${base}/${trimmed}`;
+}
+
 export default function SafeImage({
   src,
   alt,
@@ -23,11 +38,12 @@ export default function SafeImage({
   fallbackSrc = FALLBACK_SVG,
   style,
 }) {
-  const [currentSrc, setCurrentSrc] = useState(src || fallbackSrc);
+  const resolvedInput = resolveAssetSrc(src) || fallbackSrc;
+  const [currentSrc, setCurrentSrc] = useState(resolvedInput);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const next = src || fallbackSrc;
+    const next = resolveAssetSrc(src) || fallbackSrc;
     setCurrentSrc((prev) => {
       if (prev === next) return prev;
       setLoaded(false);
