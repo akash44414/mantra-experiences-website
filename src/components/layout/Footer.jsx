@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, Facebook, Linkedin, Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
+import { Instagram, Facebook, Linkedin, Phone, Mail, MapPin, Clock, MessageCircle, Lock } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
 import { COMPANY } from '../../data/company';
 import { useEnquiry } from '../../context/EnquiryContext';
@@ -64,26 +64,42 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Services</h4>
             <ul>
-              <li><Link to="/domestic">Domestic Travel</Link></li>
-              <li><Link to="/outbound">Outbound Travel</Link></li>
-              <li><Link to="/inbound">Inbound Travel</Link></li>
-              <li><Link to="/destination-weddings">Destination Weddings</Link></li>
-              <li><Link to="/meetings-incentive">Meetings &amp; Incentive</Link></li>
-              <li><Link to="/about">About Us</Link></li>
-              <li><Link to="/contact">Contact Us</Link></li>
+              <li><Link to="/domestic/">Domestic Travel</Link></li>
+              <li><Link to="/outbound/">Outbound Travel</Link></li>
+              <li><Link to="/inbound/">Inbound Travel</Link></li>
+              <li><Link to="/destination-weddings/">Destination Weddings</Link></li>
+              <li><Link to="/meetings-incentive/">Meetings &amp; Incentive</Link></li>
+              <li><Link to="/packages/">Tour Packages</Link></li>
+              <li><Link to="/special-packages/">Special Packages</Link></li>
+              <li><Link to="/about/">About Us</Link></li>
+              <li><Link to="/contact/">Contact Us</Link></li>
+              <li><Link to="/image-credits/">Image Credits</Link></li>
+              <li>
+                <Link to="/admin/" className="footer-admin-pill">
+                  <Lock size={12} /> Admin Portal
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="footer-col">
             <h4>Signature Destinations</h4>
             <ul>
-              <li><Link to="/destinations/domestic/kashmir">Kashmir &amp; Ladakh</Link></li>
-              <li><Link to="/destinations/domestic/rajasthan">Rajasthan</Link></li>
-              <li><Link to="/destinations/domestic/kerala">Kerala Backwaters</Link></li>
-              <li><Link to="/destinations/outbound/switzerland">Switzerland</Link></li>
-              <li><Link to="/destinations/outbound/maldives">Maldives</Link></li>
-              <li><Link to="/destinations/outbound/japan">Japan</Link></li>
-              <li><Link to="/destinations/inbound/bhutan">Bhutan &amp; Nepal</Link></li>
+              <li>
+                <Link to="/destinations/domestic/kashmir/">Kashmir</Link>
+                {' & '}
+                <Link to="/destinations/domestic/ladakh/">Ladakh</Link>
+              </li>
+              <li><Link to="/destinations/domestic/rajasthan/">Rajasthan</Link></li>
+              <li><Link to="/destinations/domestic/kerala/">Kerala Backwaters</Link></li>
+              <li><Link to="/destinations/outbound/switzerland/">Switzerland</Link></li>
+              <li><Link to="/destinations/outbound/maldives/">Maldives</Link></li>
+              <li><Link to="/destinations/outbound/japan/">Japan</Link></li>
+              <li>
+                <Link to="/destinations/inbound/bhutan/">Bhutan</Link>
+                {' & '}
+                <Link to="/destinations/inbound/nepal/">Nepal</Link>
+              </li>
             </ul>
           </div>
 

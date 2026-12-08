@@ -23,7 +23,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'March – October & Dec – Feb (Snow)',
     idealDuration: '5 – 8 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Empty_shikara_on_Dal_Lake%2C_Srinagar%2C_India_2013-08-23_%28flickr_9967093983%29.jpg/1920px-Empty_shikara_on_Dal_Lake%2C_Srinagar%2C_India_2013-08-23_%28flickr_9967093983%29.jpg',
+      '/images/domestic-kashmir.webp',
+    cardImage: '/images/domestic-kashmir-card.webp',
     heroAlt: 'Traditional wooden shikara resting on calm Dal Lake waters in Srinagar, Kashmir',
     editorialIntro:
       'Kashmir unfolds at an unhurried pace — from morning mist rising off Dal Lake past Mughal Chinar gardens to high alpine trails above Gulmarg and Pahalgam. We arrange private houseboat stays, boutique valley retreats, and experienced local hosts who reveal the region beyond standard tourist circuits.',
@@ -49,19 +50,110 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Dal_Lake%27s_sunset_tour_on_a_shikara_-_Srinagar_%289967062476%29.jpg/1920px-Dal_Lake%27s_sunset_tour_on_a_shikara_-_Srinagar_%289967062476%29.jpg',
+        src: '/images/domestic-kashmir-gallery-1.webp',
         alt: 'Golden sunset reflection over Dal Lake from a shikara in Srinagar',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Flower_seller_on_a_boat_on_Dal_Lake%2C_Srinagar%2C_India_2013-08-23_%28flickr_9967018276%29.jpg/1920px-Flower_seller_on_a_boat_on_Dal_Lake%2C_Srinagar%2C_India_2013-08-23_%28flickr_9967018276%29.jpg',
+        src: '/images/domestic-kashmir-gallery-2.webp',
         alt: 'Floating flower boat market on Dal Lake in morning light',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Boats_on_Dal_Lake_-_Srinagar_-_Jammu_%26_Kashmir_-_India_%2826210866744%29.jpg/1920px-Boats_on_Dal_Lake_-_Srinagar_-_Jammu_%26_Kashmir_-_India_%2826210866744%29.jpg',
+        src: '/images/domestic-kashmir-gallery-3.webp',
         alt: 'Row of moored shikaras framed by the Zabarwan mountain range',
       },
     ],
     relatedSlugs: ['ladakh', 'himachal-pradesh', 'uttarakhand'],
+    bestTimeDetail: {
+      spring:
+        'March to May: Pleasant daytime weather (12°C–22°C) with blooming almond orchards and tulips in Srinagar.',
+      summer:
+        'June to August: Cool highland temperatures ideal for Gulmarg, Pahalgam, and Sonamarg excursions.',
+      autumn:
+        "September to November: Crisp skies and golden Chinar foliage across Srinagar's Mughal gardens.",
+      winter:
+        'December to February: Snow-covered landscapes in Gulmarg and Pahalgam with sub-zero nights.',
+    },
+    howToReach: [
+      {
+        mode: 'By Air',
+        detail:
+          'Sheikh ul-Alam International Airport (SXR) in Srinagar connects via regular domestic flights from Delhi, Mumbai, Chandigarh, and other major Indian cities.',
+      },
+      {
+        mode: 'By Rail',
+        detail:
+          "Jammu Tawi (JAT) and Shri Mata Vaishno Devi Katra (SVDK) are major railheads connected to India's rail network, followed by scenic road transit via NH44; Srinagar also connects along the Kashmir rail line via Banihal.",
+      },
+      {
+        mode: 'By Road',
+        detail:
+          'Accessible from Jammu via the Banihal–Qazigund tunnel on National Highway 44, and seasonally from Leh via the Zoji La pass (typically May to November).',
+      },
+    ],
+    sampleItinerary: [
+      {
+        day: 1,
+        title: 'Arrival in Srinagar & Dal Lake',
+        summary:
+          'Arrive at Srinagar Airport, transfer to your accommodation, and take an evening shikara ride across Dal Lake as the Zabarwan hills turn amber.',
+      },
+      {
+        day: 2,
+        title: 'Srinagar Mughal Gardens & Old City',
+        summary:
+          'Explore Nishat Bagh, Shalimar Bagh, and Chashme Shahi along the eastern shore of Dal Lake, followed by heritage craft workshops in downtown Srinagar.',
+      },
+      {
+        day: 3,
+        title: 'Day Excursion to Gulmarg',
+        summary:
+          "Drive through pine-lined Tangmarg up to Gulmarg's alpine meadow. Ride the Gulmarg Gondola (Phase 1 to Kongdoori; Phase 2 to Apharwat Peak weather permitting) before returning to Srinagar.",
+      },
+      {
+        day: 4,
+        title: 'Srinagar to Pahalgam via Pampore',
+        summary:
+          'Travel southeast past Pampore saffron fields and Avantipora ruins to Pahalgam along the Lidder River.',
+      },
+      {
+        day: 5,
+        title: 'Aru, Betaab Valley & Baisaran',
+        summary:
+          'Visit the glacial valleys of Aru and Betaab by local union cab, with free time by the river or optional pony trails to Baisaran meadows.',
+      },
+      {
+        day: 6,
+        title: 'Departure from Srinagar',
+        summary: 'Drive back to Srinagar Airport for your onward flight.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many days are ideal for a first trip to Kashmir?',
+        answer:
+          'Five to seven days allows a comfortable pace across Srinagar, Gulmarg, and Pahalgam without rushed mountain drives, with an optional extra day for Sonamarg during warmer months.',
+      },
+      {
+        question: 'What mobile network works in Jammu & Kashmir?',
+        answer:
+          'Only postpaid Indian SIM cards (such as Airtel, Jio, and BSNL) remain active across Jammu & Kashmir; prepaid SIM cards issued outside the region do not connect to local networks.',
+      },
+      {
+        question: 'Are local union cabs required in Gulmarg, Pahalgam, or Sonamarg?',
+        answer:
+          'Yes. Under local transport regulations, sightseeing inside Pahalgam valleys (Aru, Betaab, Chandanwari) and snow-zone or local circuits in Gulmarg and Sonamarg use locally registered union vehicles or pony services.',
+      },
+      {
+        question: 'When do the tulip gardens in Srinagar open?',
+        answer:
+          'The Indira Gandhi Memorial Tulip Garden typically opens for about three to four weeks between late March and mid-April, depending on spring temperatures.',
+      },
+      {
+        question: 'What clothing should travellers pack?',
+        answer:
+          'Even in summer, evenings in Pahalgam and Gulmarg can be cool, so light woollens and a windproof jacket are advisable. From November through March, heavy thermal layers, insulated coats, gloves, and non-slip footwear are essential.',
+      },
+    ],
   },
   {
     slug: 'ladakh',
@@ -74,7 +166,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'May – September',
     idealDuration: '6 – 9 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/A_panoramic_view_of_the_Pangong_Tso_lake%2C_in_Ladakh.jpg/1920px-A_panoramic_view_of_the_Pangong_Tso_lake%2C_in_Ladakh.jpg',
+      '/images/domestic-ladakh.webp',
+    cardImage: '/images/domestic-ladakh-card.webp',
     heroAlt: 'Panoramic view of deep blue Pangong Tso lake framed by arid Ladakh peaks',
     editorialIntro:
       'Crossing high Himalayan passes into Ladakh feels like entering another continent altogether. Our itineraries are thoughtfully paced for proper acclimatisation, pairing comfortable boutique camps and heritage Leh stays with monastery mornings, Nubra sand dunes, and the shifting blues of Pangong Tso.',
@@ -100,15 +193,15 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/First_glimpse_of_pangong_lake_from_road_towards_pangong_lake.jpg/1920px-First_glimpse_of_pangong_lake_from_road_towards_pangong_lake.jpg',
+        src: '/images/home-hero.webp',
         alt: 'Winding mountain road opening onto Pangong Tso lake in Ladakh',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tree_near_pangong_lake_in_leh_ladakh.jpg/1920px-Tree_near_pangong_lake_in_leh_ladakh.jpg',
+        src: '/images/domestic-ladakh-gallery-2.webp',
         alt: 'Highland scenery near Pangong Lake under clear Ladakh skies',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Mountains_Ladakh_01.jpg/1920px-Mountains_Ladakh_01.jpg',
+        src: '/images/domestic-ladakh-gallery-3.webp',
         alt: 'Layered Ladakh mountain ridges bathed in afternoon shadow',
       },
     ],
@@ -125,7 +218,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'October – March',
     idealDuration: '6 – 10 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Amber_Fort-Jaipur-India0016.JPG/1920px-Amber_Fort-Jaipur-India0016.JPG',
+      '/images/domestic-rajasthan.webp',
+    cardImage: '/images/domestic-rajasthan-card.webp',
     heroAlt: 'Sandstone ramparts and courtyards of Amber Fort overlooking Maota Lake in Jaipur, Rajasthan',
     editorialIntro:
       'From the rose-tinted facades of Jaipur and the marble lakes of Udaipur to Jodhpur’s blue lanes and Jaisalmer’s golden dunes, Rajasthan rewards travellers who seek heritage with soul. We curate private palace stays, craft walks, desert camps, and Ranthambore wildlife extensions.',
@@ -151,15 +245,15 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Lake_Pichola_From_City_Palace_Udaipur_%28139071397%29.jpeg/1920px-Lake_Pichola_From_City_Palace_Udaipur_%28139071397%29.jpeg',
+        src: '/images/intro-editorial.webp',
         alt: 'View across Lake Pichola from City Palace in Udaipur, Rajasthan',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Taj_Lake_Palace%2C_Udaipur.jpg/1920px-Taj_Lake_Palace%2C_Udaipur.jpg',
+        src: '/images/domestic-rajasthan-gallery-2.webp',
         alt: 'White marble Lake Palace floating on calm Lake Pichola waters',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Fuerte_Amber%2C_Amber%2C_India%2C_2009-12-04%2C_DD_0019.jpg/1920px-Fuerte_Amber%2C_Amber%2C_India%2C_2009-12-04%2C_DD_0019.jpg',
+        src: '/images/domestic-rajasthan-gallery-3.webp',
         alt: 'Panoramic battlements of Amber Fort in the Aravalli hills',
       },
     ],
@@ -176,7 +270,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'September – March & Monsoon Ayurveda (Jun – Aug)',
     idealDuration: '5 – 9 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Sunset_at_Alleppey_backwaters.3.jpg/1920px-Sunset_at_Alleppey_backwaters.3.jpg',
+      '/images/domestic-kerala.webp',
+    cardImage: '/images/domestic-kerala-card.webp',
     heroAlt: 'Golden sunset reflection across palm-lined Kerala backwaters in Alleppey',
     editorialIntro:
       'Kerala balances coastal calm with highland mist. Begin among the colonial spice warehouses and waterfront galleries of Fort Kochi, ascend to Munnar’s rolling tea gardens and Periyar’s forested reserves, then drift along Vembanad Lake aboard a private luxury kettuvallam.',
@@ -202,15 +297,15 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Houseboat_on_the_Kerala_backwaters_%286275185088%29.jpg/1920px-Houseboat_on_the_Kerala_backwaters_%286275185088%29.jpg',
+        src: '/images/domestic-kerala-gallery-1.webp',
         alt: 'Traditional wooden houseboat gliding along the Kerala backwaters',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Alleppey_Boat_houses.jpg/1920px-Alleppey_Boat_houses.jpg',
+        src: '/images/domestic-kerala-gallery-2.webp',
         alt: 'Kerala backwater boats anchored along palm-shaded banks in Alleppey',
       },
       {
-        src: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/Houseboat_in_the_town_of_Alleppey_Kerala%2C_Dec_2011.jpg',
+        src: '/images/domestic-kerala-gallery-3.webp',
         alt: 'Classic kettuvallam cruising calm waterways of Alleppey',
       },
     ],
@@ -227,7 +322,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'November – March',
     idealDuration: '4 – 6 Days',
     heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/b/ba/Cola_Beach%2C_Goa.jpeg',
+      '/images/domestic-goa.webp',
+    cardImage: '/images/domestic-goa-card.webp',
     heroAlt: 'Secluded palm-lined lagoon and sandy shoreline at Cola Beach, South Goa',
     editorialIntro:
       'Beyond its lively beaches lies a quieter, deeply atmospheric Goa of lime-washed Fontainhas lanes, centuries-old churches, riverine islands, and secluded South Goa resorts. Whether planning a coastal family retreat or an intimate beachfront celebration, we match the setting to your rhythm.',
@@ -249,11 +345,11 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Sunset%40goa.jpg/1920px-Sunset%40goa.jpg',
+        src: '/images/domestic-goa-gallery-1.webp',
         alt: 'Warm Arabian Sea sunset along the golden coastline of Goa',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Sunset_in_Goa.JPG/1920px-Sunset_in_Goa.JPG',
+        src: '/images/domestic-goa-gallery-2.webp',
         alt: 'Silhouetted palms at dusk overlooking a serene Goan beach',
       },
     ],
@@ -270,7 +366,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'March – June & September – December',
     idealDuration: '5 – 8 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pin_Valley_Spiti_Himachal_Jun18_D72_7092.jpg/1920px-Pin_Valley_Spiti_Himachal_Jun18_D72_7092.jpg',
+      '/images/domestic-himachal-pradesh.webp',
+    cardImage: '/images/domestic-himachal-pradesh-card.webp',
     heroAlt: 'Sweeping mountain valley and winding river in Pin Valley, Spiti, Himachal Pradesh',
     editorialIntro:
       'Himachal shifts seamlessly from the quiet cedar ridges of Mashobra and Shimla to the orchard valleys of Manali, Dharamshala’s Tibetan sanctuaries, and the stark grandeur of Spiti. We craft both refined hill-estate escapes and high-mountain overland journeys.',
@@ -292,15 +389,15 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/NH505_Spiti_Kaza_Losar_Jun18_D72_7800.jpg/1920px-NH505_Spiti_Kaza_Losar_Jun18_D72_7800.jpg',
+        src: '/images/domestic-himachal-pradesh-gallery-1.webp',
         alt: 'High mountain road winding from Kaza toward Losar in Spiti Valley',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/NH505_Spiti_Kaza_Losar_Jun18_D72_7797.jpg/1920px-NH505_Spiti_Kaza_Losar_Jun18_D72_7797.jpg',
+        src: '/images/domestic-himachal-pradesh-gallery-2.webp',
         alt: 'Snow-dusted Himalayan ridges above the Spiti valley floor',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Leo_Spiti_NH505_Himachal_Jun18_D72_6785.jpg/1920px-Leo_Spiti_NH505_Himachal_Jun18_D72_6785.jpg',
+        src: '/images/domestic-himachal-pradesh-gallery-3.webp',
         alt: 'Dramatic cliffside valley landscape along the Kinnaur-Spiti route',
       },
     ],
@@ -317,7 +414,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'September – June',
     idealDuration: '4 – 7 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Holy_Ganga_view_in_Rishikesh.jpg/1920px-Holy_Ganga_view_in_Rishikesh.jpg',
+      '/images/domestic-uttarakhand.webp',
+    cardImage: '/images/domestic-uttarakhand-card.webp',
     heroAlt: 'Emerald waters of the Ganga winding past Himalayan foothills in Rishikesh, Uttarakhand',
     editorialIntro:
       'Uttarakhand brings together serene spiritual heritage, Garhwal peaks, and classic wildlife sanctuaries. Spend mornings overlooking the Ganga above Rishikesh, track wildlife in Jim Corbett’s Sal forests, or retreat to quiet Kumaon estates around Nainital and Binsar.',
@@ -339,11 +437,11 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Rishkesh_Ganga_and_Parvat_2.jpg/1920px-Rishkesh_Ganga_and_Parvat_2.jpg',
+        src: '/images/domestic-uttarakhand-gallery-1.webp',
         alt: 'Forested Shivalik hills meeting the Ganga near Rishikesh',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Rishkesh_Ganga_and_Parvat.jpg/1920px-Rishkesh_Ganga_and_Parvat.jpg',
+        src: '/images/wedding-mountain.webp',
         alt: 'Calm river valley panorama in Uttarakhand foothills',
       },
     ],
@@ -360,7 +458,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'March – May & October – December',
     idealDuration: '5 – 8 Days',
     heroImage:
-      'https://commons.wikimedia.org/wiki/Special:FilePath/Yumthang_Valley_at_North_Sikkim,_India_13.jpg?width=1400',
+      '/images/domestic-sikkim.webp',
+    cardImage: '/images/domestic-sikkim-card.webp',
     heroAlt: 'Alpine river and rhododendron valley framed by snowy peaks in Yumthang Valley, North Sikkim',
     editorialIntro:
       'Tucked beneath the towering massif of Kanchenjunga, Sikkim is one of India’s cleanest, most restorative mountain states. From Gangtok’s monastic heritage and Pelling’s clear mountain mornings to Lachung and Yumthang Valley, our journeys balance comfort with deep regional character.',
@@ -382,11 +481,11 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lachung_Monastery,_Sikkim_India.jpg?width=1400',
+        src: '/images/domestic-sikkim-gallery-1.webp',
         alt: 'Traditional Buddhist prayer flags and Lachung Monastery against misty Sikkim peaks',
       },
       {
-        src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gurudongmar_Tso_Monastery,_Gurudongmar_Lake,_North_Sikkim,_India_02.jpg?width=1400',
+        src: '/images/domestic-sikkim-gallery-2.webp',
         alt: 'High-altitude monastery and glacial waters at Gurudongmar Lake, North Sikkim',
       },
     ],
@@ -403,7 +502,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'October – May',
     idealDuration: '5 – 7 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Nohkalikai_fall.JPG/1920px-Nohkalikai_fall.JPG',
+      '/images/domestic-meghalaya.webp',
+    cardImage: '/images/domestic-meghalaya-card.webp',
     heroAlt: 'Nohkalikai Falls plunging down emerald forested cliffs near Cherrapunji, Meghalaya',
     editorialIntro:
       'Meaning "the abode of clouds", Meghalaya unveils rainforest canyons, crystal rivers at Dawki, and generations-old living root bridges woven by Khasi communities. We combine charming Shillong boutique stays with private guided excursions across Sohra and Mawlynnong.',
@@ -421,11 +521,11 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Nohkalikai_Falls_Cherrapunji.JPG/1920px-Nohkalikai_Falls_Cherrapunji.JPG',
+        src: '/images/domestic-meghalaya-gallery-1.webp',
         alt: 'Emerald plunge pool beneath Nohkalikai Falls in Cherrapunji',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/NohKaLikai_Falls_V2_Wiki.jpg/1920px-NohKaLikai_Falls_V2_Wiki.jpg',
+        src: '/images/domestic-meghalaya-gallery-2.webp',
         alt: 'Misty cliffside panorama in the Khasi Hills of Meghalaya',
       },
     ],
@@ -442,7 +542,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'November – April',
     idealDuration: '4 – 7 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Asian_Barred_Owlet_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_01.jpg/1920px-Asian_Barred_Owlet_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_01.jpg',
+      '/images/domestic-assam.webp',
+    cardImage: '/images/domestic-assam-card.webp',
     heroAlt: 'Wild bird amidst sunlit woodland in Kaziranga National Park, Assam',
     editorialIntro:
       'Assam anchors Northeast India with wildlife-rich floodplains, centuries-old riverine culture on Majuli Island, and heritage Upper Assam tea estates. Pair early-morning jeep safaris in Kaziranga with serene Brahmaputra vistas and boutique tea-bungalow hospitality.',
@@ -460,7 +561,7 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Assam_roofed_turtle_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_01.jpg/1920px-Assam_roofed_turtle_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_01.jpg',
+        src: '/images/domestic-assam-gallery-1.webp',
         alt: 'Freshwater wildlife in the wetlands of Kaziranga National Park, Assam',
       },
     ],
@@ -477,7 +578,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'October – March',
     idealDuration: '5 – 8 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Sunset_at_Rann_of_Kutch%2C_Dhordo%2C_Gujarat.jpg/1920px-Sunset_at_Rann_of_Kutch%2C_Dhordo%2C_Gujarat.jpg',
+      '/images/domestic-gujarat.webp',
+    cardImage: '/images/domestic-gujarat-card.webp',
     heroAlt: 'Golden sunset glow stretching across the white salt flats of the Rann of Kutch, Gujarat',
     editorialIntro:
       'Gujarat offers remarkable visual contrast — from the shimmering white horizon of the Great Rann of Kutch and master embroidery villages of Bhuj to the UNESCO-listed Rani ki Vav stepwell, Modhera Sun Temple, and private wildlife safaris in Sasan Gir.',
@@ -495,7 +597,7 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Sunset_at_Chari_Dand_Bird_Sanctuary_Windmill%2C_Greater_Rann_of_Kutch%2C_Gujarat_DSCN7820.jpg/1920px-Sunset_at_Chari_Dand_Bird_Sanctuary_Windmill%2C_Greater_Rann_of_Kutch%2C_Gujarat_DSCN7820.jpg',
+        src: '/images/domestic-gujarat-gallery-1.webp',
         alt: 'Dusk across the wetlands bordering the Greater Rann of Kutch',
       },
     ],
@@ -512,7 +614,8 @@ export const DOMESTIC_DESTINATIONS = [
     bestTime: 'October – March',
     idealDuration: '4 – 7 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg/1920px-Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg',
+      '/images/domestic-odisha.webp',
+    cardImage: '/images/domestic-odisha-card.webp',
     heroAlt: 'Intricately carved sandstone sanctum of the Konark Sun Temple in Odisha',
     editorialIntro:
       'Odisha blends monumental Kalinga temple artistry with handloom heritage and tranquil coastal lagoons. Explore Bhubaneswar’s ancient stone shrines, witness the sculptural mastery of the Konark Sun Temple, and cruise Chilika Lake’s bird sanctuaries.',
@@ -530,7 +633,7 @@ export const DOMESTIC_DESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg/1920px-Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg',
+        src: '/images/domestic-odisha-gallery-1.webp',
         alt: 'Carved 13th-century stone chariot wheel at Konark Sun Temple, Odisha',
       },
     ],

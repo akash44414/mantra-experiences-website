@@ -13,35 +13,23 @@ import {
 import PageMeta from '../components/common/PageMeta';
 import Reveal from '../components/common/Reveal';
 import MultiStepEnquiry from '../components/enquiry/MultiStepEnquiry';
-import { COMPANY } from '../data/company';
-import { buildCanonicalUrl } from '../config/site';
+import { COMPANY, buildTravelAgencySchema } from '../data/company';
 import './SpecialtyPages.css';
 
 export default function ContactPage() {
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'TravelAgency',
-    name: COMPANY.name,
-    telephone: COMPANY.phones.primary,
-    email: COMPANY.emails.primary,
-    url: buildCanonicalUrl('/contact'),
-    department: COMPANY.offices.map((o) => ({
-      '@type': 'LocalBusiness',
-      name: `${COMPANY.name} — ${o.label}`,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: o.fullAddress,
-        addressCountry: 'IN',
-      },
-    })),
-  };
+  const localBusinessSchema = buildTravelAgencySchema('/contact/');
 
   return (
     <>
       <PageMeta
         title="Contact Us"
-        description="Connect with Mantra Experiences LLP via our multi-step travel enquiry system, WhatsApp (+91 70423 79789), email (connect@mantraxp.com), or visit our Faridabad and Mawana offices."
-        path="/contact"
+        description="Connect with Mantra Experiences LLP in Faridabad and Mawana (Meerut) by enquiry brief, phone, or WhatsApp to plan custom India and world travel."
+        path="/contact/"
+        ogSlug="contact"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Contact Us', path: '/contact/' },
+        ]}
         structuredData={localBusinessSchema}
       />
 

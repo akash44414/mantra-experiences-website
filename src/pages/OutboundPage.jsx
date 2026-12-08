@@ -24,9 +24,13 @@ export default function OutboundPage() {
     <>
       <PageMeta
         title="Outbound International Travel"
-        description="Tailored international journeys across Europe, Southeast Asia, East Asia, Middle East, Africa, North & South America, Australia & Oceania, the Arctic, and Antarctica."
-        path="/outbound"
-        image={swissHero.heroImage}
+        description="Tailored international holidays spanning Europe, Southeast Asia, Japan, Dubai, Africa safaris, the Americas, Oceania, and Polar expedition cruises."
+        path="/outbound/"
+        ogSlug="outbound"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Outbound Travel', path: '/outbound/' },
+        ]}
       />
 
       <PageHero

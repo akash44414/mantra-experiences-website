@@ -24,9 +24,13 @@ export default function DomesticPage() {
     <>
       <PageMeta
         title="Domestic Travel Across India"
-        description="Explore curated Indian journeys across Kashmir, Ladakh, Rajasthan, Kerala, Goa, Himachal Pradesh, Uttarakhand, Sikkim, Meghalaya, Assam, Gujarat, and Odisha."
-        path="/domestic"
-        image={DOMESTIC_DESTINATIONS[0].heroImage}
+        description="Explore bespoke India tours across Kashmir, Ladakh, Rajasthan, Kerala, Goa, Himachal, Uttarakhand, and the Northeast with Mantra Experiences LLP."
+        path="/domestic/"
+        ogSlug="domestic"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Domestic Travel', path: '/domestic/' },
+        ]}
       />
 
       <PageHero

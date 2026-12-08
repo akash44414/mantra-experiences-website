@@ -70,6 +70,211 @@
   align-self: flex-start;
 }
 
+.wedding-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.wedding-card__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.wedding-card__specs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--color-ivory);
+  border: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.wedding-card__specs svg {
+  color: var(--color-orange);
+}
+
+/* Interactive Room & Fleet Estimator */
+.wedding-estimator-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.wedding-estimator-controls .section-title {
+  color: var(--color-ivory);
+  margin-top: 0.55rem;
+}
+
+.wedding-estimator-controls .lead-copy {
+  color: rgba(248, 246, 240, 0.8);
+  margin-top: 0.65rem;
+}
+
+.wedding-est-field {
+  margin-top: 1.35rem;
+}
+
+.wedding-est-field label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffc57a;
+  margin-bottom: 0.55rem;
+}
+
+.wedding-est-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.wedding-est-pill {
+  padding: 0.45rem 0.82rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(248, 246, 240, 0.24);
+  color: var(--color-ivory);
+  transition: all 0.18s ease;
+}
+
+.wedding-est-pill.is-active,
+.wedding-est-pill:hover {
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  color: var(--color-white);
+}
+
+.wedding-estimator-output {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(248, 246, 240, 0.18);
+  border-top: 3px solid var(--color-orange);
+  padding: 1.85rem;
+}
+
+.wedding-estimator-output h3 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--color-white);
+  margin-top: 0.4rem;
+}
+
+.wedding-est-sub {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  color: rgba(248, 246, 240, 0.82);
+}
+
+.wedding-est-metrics {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+  padding-block: 1.15rem;
+  border-block: 1px solid rgba(248, 246, 240, 0.15);
+}
+
+.wedding-est-metrics > div {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.wedding-est-metrics svg {
+  color: var(--color-orange);
+  flex-shrink: 0;
+}
+
+.wedding-est-metrics small {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(248, 246, 240, 0.68);
+}
+
+.wedding-est-metrics strong {
+  font-size: 1rem;
+  color: var(--color-white);
+}
+
+.wedding-est-actions {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Timeline & FAQs */
+.wedding-timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.wedding-timeline-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-navy);
+  padding: 1.45rem;
+}
+
+.wedding-timeline-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  color: var(--color-navy);
+  margin-top: 0.45rem;
+}
+
+.wedding-timeline-card p {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.wedding-logistics-white {
+  background-color: var(--color-white);
+}
+
+.wedding-faq-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.wedding-faq-item {
+  border: 1px solid var(--color-border);
+  background: var(--color-ivory);
+}
+
+.wedding-faq-trigger {
+  width: 100%;
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  color: var(--color-navy);
+}
+
+.wedding-faq-body {
+  padding: 0 1.35rem 1.2rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--color-charcoal);
+}
+
 /* Logistics 4-pack */
 .logistics-grid {
   display: grid;
@@ -595,9 +800,97 @@
   color: var(--color-navy);
 }
 
+/* Image Credits Page */
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.credit-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.credit-card__thumb {
+  aspect-ratio: 16 / 10;
+}
+
+.credit-card__body {
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.credit-card__body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  color: var(--color-navy);
+}
+
+.credit-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.credit-card__meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.4rem;
+}
+
+.credit-card__meta dt {
+  color: var(--color-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.credit-card__meta dd {
+  margin: 0;
+  color: var(--color-charcoal);
+  text-align: right;
+  word-break: break-word;
+}
+
+.credit-card__meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-royal);
+  font-weight: 600;
+}
+
 @media (max-width: 1024px) {
-  .logistics-grid {
+  .credits-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .credits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .logistics-grid,
+  .wedding-timeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wedding-estimator-grid {
+    grid-template-columns: 1fr;
   }
 
   .mice-grid-3 {
@@ -612,9 +905,18 @@
 @media (max-width: 768px) {
   .split-editorial,
   .wedding-grid,
+  .wedding-timeline-grid,
   .offices-grid,
   .logistics-grid,
   .mice-grid-3 {
     grid-template-columns: 1fr;
+  }
+
+  .wedding-est-actions .btn,
+  .wedding-hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
   }
 }

@@ -30,9 +30,13 @@ export default function MeetingsIncentivePage() {
     <>
       <PageMeta
         title="Meetings & Incentive Travel"
-        description="Corporate meetings, executive offsites, incentive journeys, employee reward travel, corporate group travel, and destination-based corporate programmes."
-        path="/meetings-incentive"
-        image={dubaiHero.heroImage}
+        description="Corporate meetings, executive offsites, employee reward travel, and bespoke incentive journeys coordinated end to end across India and worldwide."
+        path="/meetings-incentive/"
+        ogSlug="meetings-incentive"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Meetings & Incentive', path: '/meetings-incentive/' },
+        ]}
       />
 
       <PageHero

@@ -19,10 +19,10 @@ export default function NotFoundPage() {
         <div className="container">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
             <Link to="/" className="btn btn--primary">Return Home</Link>
-            <Link to="/domestic" className="btn btn--navy">Domestic Travel</Link>
-            <Link to="/outbound" className="btn btn--navy">Outbound Travel</Link>
-            <Link to="/inbound" className="btn btn--navy">Inbound Travel</Link>
-            <Link to="/contact" className="btn btn--outline">Contact Us</Link>
+            <Link to="/domestic/" className="btn btn--navy">Domestic Travel</Link>
+            <Link to="/outbound/" className="btn btn--navy">Outbound Travel</Link>
+            <Link to="/inbound/" className="btn btn--navy">Inbound Travel</Link>
+            <Link to="/contact/" className="btn btn--outline">Contact Us</Link>
           </div>
         </div>
       </section>

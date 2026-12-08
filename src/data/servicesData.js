@@ -1,14 +1,14 @@
 export const HERO_MEDIA = {
   homeHero:
-    'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/First_glimpse_of_pangong_lake_from_road_towards_pangong_lake.jpg/1920px-First_glimpse_of_pangong_lake_from_road_towards_pangong_lake.jpg',
+    '/images/home-hero.webp',
   homeHeroAlt:
     'Open Himalayan mountain pass leading toward luminous cobalt waters and distant snow peaks',
   introEditorial:
-    'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Lake_Pichola_From_City_Palace_Udaipur_%28139071397%29.jpeg/1920px-Lake_Pichola_From_City_Palace_Udaipur_%28139071397%29.jpeg',
+    '/images/intro-editorial.webp',
   introEditorialAlt:
     'Historic sandstone arches of Udaipur City Palace overlooking tranquil Lake Pichola',
   aboutHero:
-    'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/A_view_towards_Geirangerfjord_from_Dalsnibba%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2013_June.jpg/1920px-A_view_towards_Geirangerfjord_from_Dalsnibba%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2013_June.jpg',
+    '/images/about-hero.webp',
   aboutHeroAlt:
     'Sweeping panoramic overlook above snow-capped peaks and deep fjord waters',
 };
@@ -64,41 +64,107 @@ export const WEDDING_COLLECTIONS = [
     id: 'palace',
     title: 'Royal Palace Celebrations',
     regions: 'Udaipur · Jaipur · Jodhpur · Heritage Forts',
+    guestCapacity: '80 – 350 Guests',
+    bestMonths: 'Oct – Mar',
+    airportAccess: 'UDR / JAI / JDH · 30–50 min',
+    buyoutStyle: 'Full Palace Buyouts & Overflow Wings',
     description:
       'Orchestrate multi-day royal celebrations across historic lakeside palaces and heritage fortresses with cohesive guest hospitality.',
     image:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Taj_Lake_Palace_Udaipur.jpg/1920px-Taj_Lake_Palace_Udaipur.jpg',
+      '/images/wedding-palace.webp',
     alt: 'Illuminated marble palace rising above Lake Pichola in Udaipur at dusk',
   },
   {
     id: 'beach',
     title: 'Coastal & Island Weddings',
     regions: 'Goa · Kerala · Sri Lanka · Thailand · Bali',
+    guestCapacity: '60 – 250 Guests',
+    bestMonths: 'Nov – Apr',
+    airportAccess: 'GOI / GOX / COK / HKT / DPS · 25–60 min',
+    buyoutStyle: 'Beachfront Resort Wings & Villa Transfers',
     description:
       'Sunlit shoreline vows, private resort buyouts, and seamless airport-to-villa coordination for guests flying in from around the globe.',
     image:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/DZ6_2674_Blue_Blue_Beach_-_golden_hour_on_the_shoreline_where_string_lights_and_palm-thatched_huts_welcome_sunset_strollers.jpg/1920px-DZ6_2674_Blue_Blue_Beach_-_golden_hour_on_the_shoreline_where_string_lights_and_palm-thatched_huts_welcome_sunset_strollers.jpg',
+      '/images/wedding-beach.webp',
     alt: 'Warm golden-hour string lights and palm-fringed beachfront setting at dusk',
   },
   {
     id: 'mountain',
     title: 'Mountain & Valley Sanctuaries',
     regions: 'Rishikesh · Shimla · Mussoorie · Kashmir',
+    guestCapacity: '50 – 150 Guests',
+    bestMonths: 'Mar – Jun · Sep – Nov',
+    airportAccess: 'DED / IXC / SXR · 45–90 min',
+    buyoutStyle: 'Boutique Riverfront & Hillside Estates',
     description:
       'Intimate cedar-framed estates and Himalayan riverfront resorts designed for refined multi-generational family gatherings.',
     image:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Rishkesh_Ganga_and_Parvat.jpg/1920px-Rishkesh_Ganga_and_Parvat.jpg',
+      '/images/wedding-mountain.webp',
     alt: 'Serene emerald Himalayan foothills and river valley backdrop',
   },
   {
     id: 'international',
     title: 'International Destination Weddings',
     regions: 'Dubai · Thailand · Bali · Italy · Greece',
+    guestCapacity: '60 – 220 Guests',
+    bestMonths: 'Oct – Apr · May – Sep (Europe)',
+    airportAccess: 'DXB / BKK / FCO / JTR · Group Air Blocks',
+    buyoutStyle: 'Cross-Border Ticketing, Visas & Hospitality Desk',
     description:
       'Cross-border group ticketing, hotel room blocks, visa timelines, and on-ground hospitality desks for destination weddings abroad.',
     image:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Negombo_Beach_resort_pool_%28Unsplash%29.jpg/1920px-Negombo_Beach_resort_pool_%28Unsplash%29.jpg',
+      '/images/wedding-international.webp',
     alt: 'Palm-lined resort pool terrace overlooking coastal waters at twilight',
+  },
+];
+
+export const WEDDING_TIMELINE_STEPS = [
+  {
+    phase: 'Phase I · Arrivals & Airport Desk',
+    title: 'Flight Manifest & Welcome Meet',
+    detail:
+      'Live tracking of multi-city domestic & NRI flight/rail arrivals with placard hospitality teams and express check-in readiness.',
+  },
+  {
+    phase: 'Phase II · Rooming & Wing Allocation',
+    title: 'Bride, Groom & Senior-Care Mapping',
+    detail:
+      'Clean separation of Bride-side, Groom-side, VIP suites, and ground-floor/lift rooms for elderly guests across main & overflow hotels.',
+  },
+  {
+    phase: 'Phase III · Mehendi, Sangeet & Baraat',
+    title: 'Shuttle Fleet & Ceremony Punctuality',
+    detail:
+      'Scheduled SUVs, Urbanias, and luxury coaches running between partner resorts and event venues so zero guests are ever left waiting.',
+  },
+  {
+    phase: 'Phase IV · Checkout & Honeymoon',
+    title: 'Departure Waves & Couple Extensions',
+    detail:
+      'Coordinated group airport drops followed by private honeymoon packages or custom family extension holidays.',
+  },
+];
+
+export const WEDDING_FAQS = [
+  {
+    question: 'How far in advance should we lock palace buyouts or peak-season wedding room blocks?',
+    answer:
+      'For popular heritage palaces in Udaipur, Jaipur, or beachfront properties in Goa and Thailand between November and February, we recommend initiating venue room-block scouting 7 to 12 months before your wedding dates.',
+  },
+  {
+    question: 'Do you work alongside our existing wedding decor or event management planner?',
+    answer:
+      'Yes. Your wedding planner handles event design, decor, artists, and ceremony production while Mantra Experiences takes 100% ownership of guest airfares, visa timelines, hotel room blocks, airport fleet schedules, and on-ground travel hospitality desks.',
+  },
+  {
+    question: 'How do you manage overflow guests when one palace cannot fit all rooms?',
+    answer:
+      'We contract primary family/VIP blocks at the main celebration venue and curate closely vetted overflow partner hotels nearby, backed by fixed-interval dedicated shuttle coaches and lobby hospitality coordinators.',
+  },
+  {
+    question: 'Can NRI and international wedding guests book flights, visas, and extensions through one desk?',
+    answer:
+      'Absolutely. Our outbound and inbound travel specialists coordinate international flights, Indian e-Visa or Schengen guidance, private airport pickups, and pre/post-wedding Golden Triangle, Kerala, or honeymoon extensions from a single desk.',
   },
 ];
 

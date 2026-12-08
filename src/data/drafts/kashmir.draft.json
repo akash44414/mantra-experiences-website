@@ -1,0 +1,80 @@
+{
+  "status": "PUBLISHED",
+  "destination": "Kashmir",
+  "slug": "kashmir",
+  "note": "Wired into live src/data/destinationsDomestic.js. Inclusions and pricing remain intentionally omitted.",
+  "bestTimeDetail": {
+    "spring": "March to May: Pleasant daytime weather (12°C–22°C) with blooming almond orchards and tulips in Srinagar.",
+    "summer": "June to August: Cool highland temperatures ideal for Gulmarg, Pahalgam, and Sonamarg excursions.",
+    "autumn": "September to November: Crisp skies and golden Chinar foliage across Srinagar's Mughal gardens.",
+    "winter": "December to February: Snow-covered landscapes in Gulmarg and Pahalgam with sub-zero nights."
+  },
+  "howToReach": [
+    {
+      "mode": "By Air",
+      "detail": "Sheikh ul-Alam International Airport (SXR) in Srinagar connects via regular domestic flights from Delhi, Mumbai, Chandigarh, and other major Indian cities."
+    },
+    {
+      "mode": "By Rail",
+      "detail": "Jammu Tawi (JAT) and Shri Mata Vaishno Devi Katra (SVDK) are major railheads connected to India's rail network, followed by scenic road transit via NH44; Srinagar also connects along the Kashmir rail line via Banihal."
+    },
+    {
+      "mode": "By Road",
+      "detail": "Accessible from Jammu via the Banihal–Qazigund tunnel on National Highway 44, and seasonally from Leh via the Zoji La pass (typically May to November)."
+    }
+  ],
+  "sampleItinerary": [
+    {
+      "day": 1,
+      "title": "Arrival in Srinagar & Dal Lake",
+      "summary": "Arrive at Srinagar Airport, transfer to your accommodation, and take an evening shikara ride across Dal Lake as the Zabarwan hills turn amber."
+    },
+    {
+      "day": 2,
+      "title": "Srinagar Mughal Gardens & Old City",
+      "summary": "Explore Nishat Bagh, Shalimar Bagh, and Chashme Shahi along the eastern shore of Dal Lake, followed by heritage craft workshops in downtown Srinagar."
+    },
+    {
+      "day": 3,
+      "title": "Day Excursion to Gulmarg",
+      "summary": "Drive through pine-lined Tangmarg up to Gulmarg's alpine meadow. Ride the Gulmarg Gondola (Phase 1 to Kongdoori; Phase 2 to Apharwat Peak weather permitting) before returning to Srinagar."
+    },
+    {
+      "day": 4,
+      "title": "Srinagar to Pahalgam via Pampore",
+      "summary": "Travel southeast past Pampore saffron fields and Avantipora ruins to Pahalgam along the Lidder River."
+    },
+    {
+      "day": 5,
+      "title": "Aru, Betaab Valley & Baisaran",
+      "summary": "Visit the glacial valleys of Aru and Betaab by local union cab, with free time by the river or optional pony trails to Baisaran meadows."
+    },
+    {
+      "day": 6,
+      "title": "Departure from Srinagar",
+      "summary": "Drive back to Srinagar Airport for your onward flight."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How many days are ideal for a first trip to Kashmir?",
+      "answer": "Five to seven days allows a comfortable pace across Srinagar, Gulmarg, and Pahalgam without rushed mountain drives, with an optional extra day for Sonamarg during warmer months."
+    },
+    {
+      "question": "What mobile network works in Jammu & Kashmir?",
+      "answer": "Only postpaid Indian SIM cards (such as Airtel, Jio, and BSNL) remain active across Jammu & Kashmir; prepaid SIM cards issued outside the region do not connect to local networks."
+    },
+    {
+      "question": "Are local union cabs required in Gulmarg, Pahalgam, or Sonamarg?",
+      "answer": "Yes. Under local transport regulations, sightseeing inside Pahalgam valleys (Aru, Betaab, Chandanwari) and snow-zone or local circuits in Gulmarg and Sonamarg use locally registered union vehicles or pony services."
+    },
+    {
+      "question": "When do the tulip gardens in Srinagar open?",
+      "answer": "The Indira Gandhi Memorial Tulip Garden typically opens for about three to four weeks between late March and mid-April, depending on spring temperatures."
+    },
+    {
+      "question": "What clothing should travellers pack?",
+      "answer": "Even in summer, evenings in Pahalgam and Gulmarg can be cool, so light woollens and a windproof jacket are advisable. From November through March, heavy thermal layers, insulated coats, gloves, and non-slip footwear are essential."
+    }
+  ]
+}

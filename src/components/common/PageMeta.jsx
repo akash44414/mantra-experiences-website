@@ -1,25 +1,29 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
-import { buildCanonicalUrl, DEFAULT_OG_IMAGE } from '../../config/site';
+import { buildCanonicalUrl, buildOgImageUrl, DEFAULT_OG_IMAGE } from '../../config/site';
 import { COMPANY } from '../../data/company';
 
 /**
  * Reusable SEO component powered by react-helmet-async.
  * Builds self-referencing canonical and og:url from SITE_URL + current route
- * (matching sitemap.xml trailing-slash rules).
+ * with trailing-slash consistency, plus optional BreadcrumbList and extra JSON-LD schemas.
  */
 export default function PageMeta({
   title,
   description,
   path,
   image,
+  ogSlug,
+  breadcrumbs = null,
   structuredData = null,
   noIndex = false,
 }) {
   const { pathname } = useLocation();
   const fullTitle = title
-    ? `${title} | ${COMPANY.name}`
+    ? title.includes(COMPANY.name)
+      ? title
+      : `${title} | ${COMPANY.name}`
     : `${COMPANY.name} — ${COMPANY.tagline}`;
 
   const metaDesc =
@@ -27,7 +31,32 @@ export default function PageMeta({
     'From journeys across India to extraordinary experiences around the world, we bring thoughtfully curated travel experiences to life.';
 
   const canonicalUrl = buildCanonicalUrl(path || pathname);
-  const ogImage = image || DEFAULT_OG_IMAGE;
+  const ogImage = image || (ogSlug ? buildOgImageUrl(ogSlug) : DEFAULT_OG_IMAGE);
+
+  const extraSchemas = Array.isArray(structuredData)
+    ? structuredData.filter(Boolean)
+    : structuredData
+      ? [structuredData]
+      : [];
+
+  const breadcrumbSchema =
+    Array.isArray(breadcrumbs) && breadcrumbs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumbs.map((crumb, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: crumb.name,
+            item: buildCanonicalUrl(crumb.path || '/'),
+          })),
+        }
+      : null;
+
+  const allSchemas = [
+    ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+    ...extraSchemas,
+  ];
 
   return (
     <Helmet>
@@ -45,9 +74,11 @@ export default function PageMeta({
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={ogImage} />
       <meta name="twitter:card" content="summary_large_image" />
-      {structuredData && (
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-      )}
+      {allSchemas.map((schema, idx) => (
+        <script key={idx} type="application/ld+json">
+          {JSON.stringify(schema)}
+        </script>
+      ))}
     </Helmet>
   );
 }

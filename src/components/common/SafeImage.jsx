@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import imageManifest from '../../data/image-manifest.json';
 
 const FALLBACK_SVG =
   'data:image/svg+xml;charset=UTF-8,' +
@@ -17,16 +18,36 @@ export default function SafeImage({
   alt,
   className = '',
   eager = false,
+  width,
+  height,
   fallbackSrc = FALLBACK_SVG,
   style,
 }) {
   const [currentSrc, setCurrentSrc] = useState(src || fallbackSrc);
   const [loaded, setLoaded] = useState(false);
 
+  useEffect(() => {
+    const next = src || fallbackSrc;
+    setCurrentSrc((prev) => {
+      if (prev === next) return prev;
+      setLoaded(false);
+      return next;
+    });
+  }, [src, fallbackSrc]);
+
+  const dims =
+    (src && imageManifest?.pathDimensions?.[src]) ||
+    (currentSrc && imageManifest?.pathDimensions?.[currentSrc]);
+
+  const resolvedWidth = width || dims?.width || 1200;
+  const resolvedHeight = height || dims?.height || 800;
+
   return (
     <img
       src={currentSrc}
       alt={alt}
+      width={resolvedWidth}
+      height={resolvedHeight}
       className={className}
       loading={eager ? 'eager' : 'lazy'}
       decoding={eager ? 'sync' : 'async'}

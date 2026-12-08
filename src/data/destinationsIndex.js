@@ -1,6 +1,7 @@
 import { DOMESTIC_DESTINATIONS } from './destinationsDomestic';
 import { OUTBOUND_DESTINATIONS } from './destinationsOutbound';
 import { INBOUND_COUNTRIES, INDIA_INBOUND_SUBDESTINATIONS } from './destinationsInbound';
+import { normalizeRoutePath } from '../config/site';
 
 export function getAllDestinations() {
   return [
@@ -18,21 +19,25 @@ export function getDestinationByCategoryAndSlug(category, slug) {
 }
 
 export function getDestinationUrl(dest) {
-  return `/destinations/${dest.category}/${dest.slug}`;
+  return normalizeRoutePath(`/destinations/${dest.category}/${dest.slug}`);
 }
 
 export function getRelatedDestinations(dest) {
   const all = getAllDestinations();
   if (!dest?.relatedSlugs?.length) return [];
   return dest.relatedSlugs
-    .map((slug) => all.find((item) => item.slug === slug && item.category === dest.category) || all.find((item) => item.slug === slug))
+    .map(
+      (slug) =>
+        all.find((item) => item.slug === slug && item.category === dest.category) ||
+        all.find((item) => item.slug === slug)
+    )
     .filter(Boolean);
 }
 
 export const MEGA_MENU_GROUPS = [
   {
     title: 'Domestic India',
-    basePath: '/domestic',
+    basePath: '/domestic/',
     items: [
       { label: 'Kashmir', slug: 'kashmir', category: 'domestic' },
       { label: 'Ladakh', slug: 'ladakh', category: 'domestic' },
@@ -46,7 +51,7 @@ export const MEGA_MENU_GROUPS = [
   },
   {
     title: 'Outbound — Europe & Polar',
-    basePath: '/outbound',
+    basePath: '/outbound/',
     items: [
       { label: 'Switzerland', slug: 'switzerland', category: 'outbound' },
       { label: 'France', slug: 'france', category: 'outbound' },
@@ -60,7 +65,7 @@ export const MEGA_MENU_GROUPS = [
   },
   {
     title: 'Outbound — Asia & Beyond',
-    basePath: '/outbound',
+    basePath: '/outbound/',
     items: [
       { label: 'Dubai', slug: 'dubai', category: 'outbound' },
       { label: 'Singapore', slug: 'singapore', category: 'outbound' },
@@ -74,7 +79,7 @@ export const MEGA_MENU_GROUPS = [
   },
   {
     title: 'Inbound Subcontinent',
-    basePath: '/inbound',
+    basePath: '/inbound/',
     items: [
       { label: 'India Overview', slug: 'india', category: 'inbound' },
       { label: 'Golden Triangle', slug: 'india-golden-triangle', category: 'inbound' },
@@ -83,7 +88,7 @@ export const MEGA_MENU_GROUPS = [
       { label: 'Nepal', slug: 'nepal', category: 'inbound' },
       { label: 'Sri Lanka', slug: 'sri-lanka', category: 'inbound' },
       { label: 'Bhutan', slug: 'bhutan', category: 'inbound' },
-      { label: 'Maldives', slug: 'maldives', category: 'inbound' },
+      { label: 'Maldives (Indian Ocean)', slug: 'maldives', category: 'outbound' },
     ],
   },
 ];

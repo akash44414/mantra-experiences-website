@@ -30,7 +30,7 @@ const WHAT_WE_DO = [
     title: 'Domestic Travel Discoveries',
     accent: 'domestic',
     icon: Map,
-    to: '/domestic',
+    to: '/domestic/',
     description:
       'Thoughtfully paced journeys across India — from Kashmir, Ladakh, Himachal, and Sikkim to Rajasthan palaces, Kerala backwaters, Goa beaches, and Northeast canyons.',
   },
@@ -38,7 +38,7 @@ const WHAT_WE_DO = [
     title: 'Outbound Travel Adventures',
     accent: 'outbound',
     icon: Globe2,
-    to: '/outbound',
+    to: '/outbound/',
     description:
       'Bespoke international holidays spanning Europe, Southeast & East Asia, the Middle East, Indian Ocean lagoons, Africa, the Americas, Oceania, plus Arctic & Antarctica voyages.',
   },
@@ -46,7 +46,7 @@ const WHAT_WE_DO = [
     title: 'Sacred Soul Journeys',
     accent: 'inbound',
     icon: Compass,
-    to: '/destinations/inbound/india-varanasi',
+    to: '/destinations/inbound/india-varanasi/',
     description:
       'Meaningful spiritual and cultural trails across Varanasi’s sacred ghats, Rishikesh foothills, Himalayan monasteries in Bhutan, Nepal, and Sikkim, and heritage temples across India.',
   },
@@ -54,7 +54,7 @@ const WHAT_WE_DO = [
     title: 'Unique Travel Experiences',
     accent: 'wedding',
     icon: HeartHandshake,
-    to: '/destination-weddings',
+    to: '/destination-weddings/',
     description:
       'Tailored milestone celebrations including palace, coastal, and international destination weddings alongside corporate meetings, executive offsites, and employee incentive programmes.',
   },
@@ -92,9 +92,13 @@ export default function AboutPage() {
     <>
       <PageMeta
         title="About Us"
-        description="About Mantra Experiences LLP — Travel New Paths. Started from Delhi-NCR and Meerut, we craft personalized domestic, outbound, sacred, and bespoke travel experiences."
-        path="/about"
-        image={HERO_MEDIA.aboutHero}
+        description="Learn about Mantra Experiences LLP, led by Founder Nitin Rastogi across Delhi NCR and Meerut, crafting bespoke Indian and international journeys."
+        path="/about/"
+        ogSlug="about"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'About Us', path: '/about/' },
+        ]}
       />
 
       {/* 1. HERO */}
@@ -120,10 +124,10 @@ export default function AboutPage() {
               Every trip we design is customized to each traveller’s taste, budget, and time. From handpicking stays and transfers to coordinating flights and local hosts, we carry the planning weight so you can focus completely on enjoying the journey.
             </p>
             <div style={{ marginTop: '1.65rem', display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
-              <Link to="/contact" className="btn btn--navy">
+              <Link to="/contact/" className="btn btn--navy">
                 Plan With Our Team
               </Link>
-              <Link to="/domestic" className="editorial-link" style={{ alignSelf: 'center' }}>
+              <Link to="/domestic/" className="editorial-link" style={{ alignSelf: 'center' }}>
                 Explore Destinations <ArrowUpRight size={15} />
               </Link>
             </div>
@@ -207,7 +211,10 @@ export default function AboutPage() {
                 <img
                   src={founderPortrait}
                   alt={`Nitin Rastogi, Founder of ${COMPANY.name}`}
+                  width={987}
+                  height={1024}
                   loading="lazy"
+                  decoding="async"
                   className="founder-panel__img"
                 />
               </div>
@@ -287,7 +294,7 @@ export default function AboutPage() {
           </div>
 
           <div className="cta-banner__actions">
-            <Link to="/contact" className="btn btn--primary">
+            <Link to="/contact/" className="btn btn--primary">
               Plan My Trip <ArrowRight size={16} />
             </Link>
             <a href="tel:+919999646644" className="btn btn--outline-light">

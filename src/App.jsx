@@ -13,6 +13,11 @@ import MeetingsIncentivePage from './pages/MeetingsIncentivePage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import DestinationDetailPage from './pages/DestinationDetailPage';
+import PackagesPage from './pages/PackagesPage';
+import SpecialPackagesPage from './pages/SpecialPackagesPage';
+import ItineraryDetailPage from './pages/ItineraryDetailPage';
+import AdminPage from './pages/AdminPage';
+import ImageCreditsPage from './pages/ImageCreditsPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 class ErrorBoundary extends React.Component {
@@ -74,6 +79,12 @@ export function AppContent() {
               <Route path="/meetings-incentive" element={<MeetingsIncentivePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/packages" element={<PackagesPage />} />
+              <Route path="/special-packages" element={<SpecialPackagesPage />} />
+              <Route path="/packages/:slug" element={<ItineraryDetailPage />} />
+              <Route path="/quote/:slug" element={<ItineraryDetailPage isQuote />} />
+              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/image-credits" element={<ImageCreditsPage />} />
               <Route path="/destinations/:category/:slug" element={<DestinationDetailPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

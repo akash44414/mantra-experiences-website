@@ -1,0 +1,1332 @@
+{
+  "urlToLocal": {
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/First_glimpse_of_pangong_lake_from_road_towards_pangong_lake.jpg/1920px-First_glimpse_of_pangong_lake_from_road_towards_pangong_lake.jpg": {
+      "main": "/images/home-hero.webp",
+      "card": "/images/home-hero-card.webp",
+      "width": 1600,
+      "height": 901
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Lake_Pichola_From_City_Palace_Udaipur_%28139071397%29.jpeg/1920px-Lake_Pichola_From_City_Palace_Udaipur_%28139071397%29.jpeg": {
+      "main": "/images/intro-editorial.webp",
+      "card": "/images/intro-editorial.webp",
+      "width": 1200,
+      "height": 876
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/A_view_towards_Geirangerfjord_from_Dalsnibba%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2013_June.jpg/1920px-A_view_towards_Geirangerfjord_from_Dalsnibba%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2013_June.jpg": {
+      "main": "/images/about-hero.webp",
+      "card": "/images/about-hero-card.webp",
+      "width": 1600,
+      "height": 673
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Taj_Lake_Palace_Udaipur.jpg/1920px-Taj_Lake_Palace_Udaipur.jpg": {
+      "main": "/images/wedding-palace.webp",
+      "card": "/images/wedding-palace-card.webp",
+      "width": 1600,
+      "height": 547
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/DZ6_2674_Blue_Blue_Beach_-_golden_hour_on_the_shoreline_where_string_lights_and_palm-thatched_huts_welcome_sunset_strollers.jpg/1920px-DZ6_2674_Blue_Blue_Beach_-_golden_hour_on_the_shoreline_where_string_lights_and_palm-thatched_huts_welcome_sunset_strollers.jpg": {
+      "main": "/images/wedding-beach.webp",
+      "card": "/images/wedding-beach-card.webp",
+      "width": 1600,
+      "height": 1064
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Rishkesh_Ganga_and_Parvat.jpg/1920px-Rishkesh_Ganga_and_Parvat.jpg": {
+      "main": "/images/wedding-mountain.webp",
+      "card": "/images/wedding-mountain-card.webp",
+      "width": 1600,
+      "height": 898
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Negombo_Beach_resort_pool_%28Unsplash%29.jpg/1920px-Negombo_Beach_resort_pool_%28Unsplash%29.jpg": {
+      "main": "/images/wedding-international.webp",
+      "card": "/images/wedding-international-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Empty_shikara_on_Dal_Lake%2C_Srinagar%2C_India_2013-08-23_%28flickr_9967093983%29.jpg/1920px-Empty_shikara_on_Dal_Lake%2C_Srinagar%2C_India_2013-08-23_%28flickr_9967093983%29.jpg": {
+      "main": "/images/domestic-kashmir.webp",
+      "card": "/images/domestic-kashmir-card.webp",
+      "width": 1600,
+      "height": 1082
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Dal_Lake%27s_sunset_tour_on_a_shikara_-_Srinagar_%289967062476%29.jpg/1920px-Dal_Lake%27s_sunset_tour_on_a_shikara_-_Srinagar_%289967062476%29.jpg": {
+      "main": "/images/domestic-kashmir-gallery-1.webp",
+      "card": "/images/domestic-kashmir-gallery-1-card.webp",
+      "width": 1600,
+      "height": 1006
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Flower_seller_on_a_boat_on_Dal_Lake%2C_Srinagar%2C_India_2013-08-23_%28flickr_9967018276%29.jpg/1920px-Flower_seller_on_a_boat_on_Dal_Lake%2C_Srinagar%2C_India_2013-08-23_%28flickr_9967018276%29.jpg": {
+      "main": "/images/domestic-kashmir-gallery-2.webp",
+      "card": "/images/domestic-kashmir-gallery-2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Boats_on_Dal_Lake_-_Srinagar_-_Jammu_%26_Kashmir_-_India_%2826210866744%29.jpg/1920px-Boats_on_Dal_Lake_-_Srinagar_-_Jammu_%26_Kashmir_-_India_%2826210866744%29.jpg": {
+      "main": "/images/domestic-kashmir-gallery-3.webp",
+      "card": "/images/domestic-kashmir-gallery-3.webp",
+      "width": 1200,
+      "height": 900
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/A_panoramic_view_of_the_Pangong_Tso_lake%2C_in_Ladakh.jpg/1920px-A_panoramic_view_of_the_Pangong_Tso_lake%2C_in_Ladakh.jpg": {
+      "main": "/images/domestic-ladakh.webp",
+      "card": "/images/domestic-ladakh-card.webp",
+      "width": 1600,
+      "height": 403
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tree_near_pangong_lake_in_leh_ladakh.jpg/1920px-Tree_near_pangong_lake_in_leh_ladakh.jpg": {
+      "main": "/images/domestic-ladakh-gallery-2.webp",
+      "card": "/images/domestic-ladakh-gallery-2.webp",
+      "width": 1200,
+      "height": 474
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Mountains_Ladakh_01.jpg/1920px-Mountains_Ladakh_01.jpg": {
+      "main": "/images/domestic-ladakh-gallery-3.webp",
+      "card": "/images/domestic-ladakh-gallery-3.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Amber_Fort-Jaipur-India0016.JPG/1920px-Amber_Fort-Jaipur-India0016.JPG": {
+      "main": "/images/domestic-rajasthan.webp",
+      "card": "/images/domestic-rajasthan-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Taj_Lake_Palace%2C_Udaipur.jpg/1920px-Taj_Lake_Palace%2C_Udaipur.jpg": {
+      "main": "/images/domestic-rajasthan-gallery-2.webp",
+      "card": "/images/domestic-rajasthan-gallery-2.webp",
+      "width": 1200,
+      "height": 675
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Fuerte_Amber%2C_Amber%2C_India%2C_2009-12-04%2C_DD_0019.jpg/1920px-Fuerte_Amber%2C_Amber%2C_India%2C_2009-12-04%2C_DD_0019.jpg": {
+      "main": "/images/domestic-rajasthan-gallery-3.webp",
+      "card": "/images/domestic-rajasthan-gallery-3.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Sunset_at_Alleppey_backwaters.3.jpg/1920px-Sunset_at_Alleppey_backwaters.3.jpg": {
+      "main": "/images/domestic-kerala.webp",
+      "card": "/images/domestic-kerala-card.webp",
+      "width": 1600,
+      "height": 900
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Houseboat_on_the_Kerala_backwaters_%286275185088%29.jpg/1920px-Houseboat_on_the_Kerala_backwaters_%286275185088%29.jpg": {
+      "main": "/images/domestic-kerala-gallery-1.webp",
+      "card": "/images/domestic-kerala-gallery-1-card.webp",
+      "width": 1600,
+      "height": 1052
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Alleppey_Boat_houses.jpg/1920px-Alleppey_Boat_houses.jpg": {
+      "main": "/images/domestic-kerala-gallery-2.webp",
+      "card": "/images/domestic-kerala-gallery-2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/f/f0/Houseboat_in_the_town_of_Alleppey_Kerala%2C_Dec_2011.jpg": {
+      "main": "/images/domestic-kerala-gallery-3.webp",
+      "card": "/images/domestic-kerala-gallery-3.webp",
+      "width": 1200,
+      "height": 900
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/b/ba/Cola_Beach%2C_Goa.jpeg": {
+      "main": "/images/domestic-goa.webp",
+      "card": "/images/domestic-goa-card.webp",
+      "width": 1271,
+      "height": 902
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Sunset%40goa.jpg/1920px-Sunset%40goa.jpg": {
+      "main": "/images/domestic-goa-gallery-1.webp",
+      "card": "/images/domestic-goa-gallery-1-card.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Sunset_in_Goa.JPG/1920px-Sunset_in_Goa.JPG": {
+      "main": "/images/domestic-goa-gallery-2.webp",
+      "card": "/images/domestic-goa-gallery-2.webp",
+      "width": 1200,
+      "height": 803
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pin_Valley_Spiti_Himachal_Jun18_D72_7092.jpg/1920px-Pin_Valley_Spiti_Himachal_Jun18_D72_7092.jpg": {
+      "main": "/images/domestic-himachal-pradesh.webp",
+      "card": "/images/domestic-himachal-pradesh-card.webp",
+      "width": 1600,
+      "height": 900
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/NH505_Spiti_Kaza_Losar_Jun18_D72_7800.jpg/1920px-NH505_Spiti_Kaza_Losar_Jun18_D72_7800.jpg": {
+      "main": "/images/domestic-himachal-pradesh-gallery-1.webp",
+      "card": "/images/domestic-himachal-pradesh-gallery-1-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/NH505_Spiti_Kaza_Losar_Jun18_D72_7797.jpg/1920px-NH505_Spiti_Kaza_Losar_Jun18_D72_7797.jpg": {
+      "main": "/images/domestic-himachal-pradesh-gallery-2.webp",
+      "card": "/images/domestic-himachal-pradesh-gallery-2.webp",
+      "width": 1200,
+      "height": 750
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Leo_Spiti_NH505_Himachal_Jun18_D72_6785.jpg/1920px-Leo_Spiti_NH505_Himachal_Jun18_D72_6785.jpg": {
+      "main": "/images/domestic-himachal-pradesh-gallery-3.webp",
+      "card": "/images/domestic-himachal-pradesh-gallery-3.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Holy_Ganga_view_in_Rishikesh.jpg/1920px-Holy_Ganga_view_in_Rishikesh.jpg": {
+      "main": "/images/domestic-uttarakhand.webp",
+      "card": "/images/domestic-uttarakhand-card.webp",
+      "width": 1600,
+      "height": 960
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Rishkesh_Ganga_and_Parvat_2.jpg/1920px-Rishkesh_Ganga_and_Parvat_2.jpg": {
+      "main": "/images/domestic-uttarakhand-gallery-1.webp",
+      "card": "/images/domestic-uttarakhand-gallery-1.webp",
+      "width": 1200,
+      "height": 673
+    },
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Yumthang_Valley_at_North_Sikkim,_India_13.jpg?width=1400": {
+      "main": "/images/domestic-sikkim.webp",
+      "card": "/images/domestic-sikkim-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Lachung_Monastery,_Sikkim_India.jpg?width=1400": {
+      "main": "/images/domestic-sikkim-gallery-1.webp",
+      "card": "/images/domestic-sikkim-gallery-1.webp",
+      "width": 1200,
+      "height": 836
+    },
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Gurudongmar_Tso_Monastery,_Gurudongmar_Lake,_North_Sikkim,_India_02.jpg?width=1400": {
+      "main": "/images/domestic-sikkim-gallery-2.webp",
+      "card": "/images/domestic-sikkim-gallery-2.webp",
+      "width": 1200,
+      "height": 629
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Nohkalikai_fall.JPG/1920px-Nohkalikai_fall.JPG": {
+      "main": "/images/domestic-meghalaya.webp",
+      "card": "/images/domestic-meghalaya-card.webp",
+      "width": 1600,
+      "height": 1205
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Nohkalikai_Falls_Cherrapunji.JPG/1920px-Nohkalikai_Falls_Cherrapunji.JPG": {
+      "main": "/images/domestic-meghalaya-gallery-1.webp",
+      "card": "/images/domestic-meghalaya-gallery-1.webp",
+      "width": 1200,
+      "height": 900
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/NohKaLikai_Falls_V2_Wiki.jpg/1920px-NohKaLikai_Falls_V2_Wiki.jpg": {
+      "main": "/images/domestic-meghalaya-gallery-2.webp",
+      "card": "/images/domestic-meghalaya-gallery-2.webp",
+      "width": 1200,
+      "height": 922
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Asian_Barred_Owlet_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_01.jpg/1920px-Asian_Barred_Owlet_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_01.jpg": {
+      "main": "/images/domestic-assam.webp",
+      "card": "/images/domestic-assam-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Assam_roofed_turtle_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_01.jpg/1920px-Assam_roofed_turtle_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_01.jpg": {
+      "main": "/images/domestic-assam-gallery-1.webp",
+      "card": "/images/domestic-assam-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Sunset_at_Rann_of_Kutch%2C_Dhordo%2C_Gujarat.jpg/1920px-Sunset_at_Rann_of_Kutch%2C_Dhordo%2C_Gujarat.jpg": {
+      "main": "/images/domestic-gujarat.webp",
+      "card": "/images/domestic-gujarat-card.webp",
+      "width": 1600,
+      "height": 900
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Sunset_at_Chari_Dand_Bird_Sanctuary_Windmill%2C_Greater_Rann_of_Kutch%2C_Gujarat_DSCN7820.jpg/1920px-Sunset_at_Chari_Dand_Bird_Sanctuary_Windmill%2C_Greater_Rann_of_Kutch%2C_Gujarat_DSCN7820.jpg": {
+      "main": "/images/domestic-gujarat-gallery-1.webp",
+      "card": "/images/domestic-gujarat-gallery-1.webp",
+      "width": 1200,
+      "height": 900
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg/1920px-Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg": {
+      "main": "/images/domestic-odisha.webp",
+      "card": "/images/domestic-odisha-card.webp",
+      "width": 1600,
+      "height": 968
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg/1920px-Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg": {
+      "main": "/images/domestic-odisha-gallery-1.webp",
+      "card": "/images/domestic-odisha-gallery-1.webp",
+      "width": 1200,
+      "height": 876
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/e/eb/Lauterbrunnen-valley.jpg": {
+      "main": "/images/outbound-switzerland.webp",
+      "card": "/images/outbound-switzerland-card.webp",
+      "width": 1600,
+      "height": 1071
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/View_to_Lauterbrunnen_valley_at_M%C3%BCrren%2C_Bern%2C_Switzerland%2C_2012_August.jpg/1920px-View_to_Lauterbrunnen_valley_at_M%C3%BCrren%2C_Bern%2C_Switzerland%2C_2012_August.jpg": {
+      "main": "/images/outbound-switzerland-gallery-1.webp",
+      "card": "/images/outbound-switzerland-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Resting_point_with_view_to_Bernese_Alps_at_M%C3%BCrren%2C_Bern%2C_Switzerland%2C_2012_August.jpg/1920px-Resting_point_with_view_to_Bernese_Alps_at_M%C3%BCrren%2C_Bern%2C_Switzerland%2C_2012_August.jpg": {
+      "main": "/images/outbound-switzerland-gallery-2.webp",
+      "card": "/images/outbound-switzerland-gallery-2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg/1920px-Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg": {
+      "main": "/images/outbound-france.webp",
+      "card": "/images/outbound-france-card.webp",
+      "width": 1600,
+      "height": 1025
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Eiffel_st-jacques_horz_jms.jpg/1920px-Eiffel_st-jacques_horz_jms.jpg": {
+      "main": "/images/outbound-france-gallery-1.webp",
+      "card": "/images/outbound-france-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Vedettes_de_Paris_from_the_Eiffel_Tower%2C_April_2011.jpg/1920px-Vedettes_de_Paris_from_the_Eiffel_Tower%2C_April_2011.jpg": {
+      "main": "/images/outbound-france-gallery-2.webp",
+      "card": "/images/outbound-france-gallery-2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Positano%2C_Amalfi_Coast%2C_Italy_%2821691058963%29.jpg/1920px-Positano%2C_Amalfi_Coast%2C_Italy_%2821691058963%29.jpg": {
+      "main": "/images/outbound-italy.webp",
+      "card": "/images/outbound-italy-card.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Positano%2C_Amalfi_Coast%2C_Italy_%2821689385354%29.jpg/1920px-Positano%2C_Amalfi_Coast%2C_Italy_%2821689385354%29.jpg": {
+      "main": "/images/outbound-italy-gallery-1.webp",
+      "card": "/images/outbound-italy-gallery-1.webp",
+      "width": 1200,
+      "height": 900
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Positano%2C_Amalfi_Coast%2C_Italy_%2822124416798%29.jpg/1920px-Positano%2C_Amalfi_Coast%2C_Italy_%2822124416798%29.jpg": {
+      "main": "/images/outbound-italy-gallery-2.webp",
+      "card": "/images/outbound-italy-gallery-2.webp",
+      "width": 1200,
+      "height": 900
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Oia_-_Santorini_-_Greece_-_16.jpg/1920px-Oia_-_Santorini_-_Greece_-_16.jpg": {
+      "main": "/images/outbound-greece.webp",
+      "card": "/images/outbound-greece-card.webp",
+      "width": 1600,
+      "height": 964
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Oia_-_Santorini_-_Greece_-_11.jpg/1920px-Oia_-_Santorini_-_Greece_-_11.jpg": {
+      "main": "/images/outbound-greece-gallery-1.webp",
+      "card": "/images/outbound-greece-gallery-1.webp",
+      "width": 1200,
+      "height": 641
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Oia_-_Santorini_-_Greece_-_13.jpg/1920px-Oia_-_Santorini_-_Greece_-_13.jpg": {
+      "main": "/images/outbound-greece-gallery-2.webp",
+      "card": "/images/outbound-greece-gallery-2.webp",
+      "width": 1200,
+      "height": 768
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg/1920px-Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg": {
+      "main": "/images/outbound-spain.webp",
+      "card": "/images/outbound-spain-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Pergola_-_Plaza_de_Espa%C3%B1a_-_Tazacorte_03.jpg/1920px-Pergola_-_Plaza_de_Espa%C3%B1a_-_Tazacorte_03.jpg": {
+      "main": "/images/outbound-spain-gallery-1.webp",
+      "card": "/images/outbound-spain-gallery-1.webp",
+      "width": 1200,
+      "height": 861
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Kirkjufell_in_Iceland.jpg/1920px-Kirkjufell_in_Iceland.jpg": {
+      "main": "/images/outbound-iceland.webp",
+      "card": "/images/outbound-iceland-card.webp",
+      "width": 1600,
+      "height": 1068
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kirkjufell%2C_Iceland%2C_20240714_1631_0710.jpg/1920px-Kirkjufell%2C_Iceland%2C_20240714_1631_0710.jpg": {
+      "main": "/images/outbound-iceland-gallery-1.webp",
+      "card": "/images/outbound-iceland-gallery-1.webp",
+      "width": 1200,
+      "height": 799
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Geirangerfjord_from_%C3%98rnesvingen%2C_2013_June.jpg/1920px-Geirangerfjord_from_%C3%98rnesvingen%2C_2013_June.jpg": {
+      "main": "/images/outbound-norway.webp",
+      "card": "/images/outbound-norway-card.webp",
+      "width": 1600,
+      "height": 898
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Geirangerfjord_.jpg/1920px-Geirangerfjord_.jpg": {
+      "main": "/images/outbound-norway-gallery-1.webp",
+      "card": "/images/outbound-norway-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/1920px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg": {
+      "main": "/images/outbound-dubai.webp",
+      "card": "/images/outbound-dubai-card.webp",
+      "width": 1600,
+      "height": 1068
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Dubai_Sunset_%285614220391%29.jpg/1920px-Dubai_Sunset_%285614220391%29.jpg": {
+      "main": "/images/outbound-dubai-gallery-1.webp",
+      "card": "/images/outbound-dubai-gallery-1.webp",
+      "width": 1200,
+      "height": 799
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Singapore_Skyline_Marina_Bay_Sands.jpg/1920px-Singapore_Skyline_Marina_Bay_Sands.jpg": {
+      "main": "/images/outbound-singapore.webp",
+      "card": "/images/outbound-singapore-card.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/ArtScience_Museum%2C_Marina_Bay_Sands%2C_Singapore.jpg/1920px-ArtScience_Museum%2C_Marina_Bay_Sands%2C_Singapore.jpg": {
+      "main": "/images/outbound-singapore-gallery-1.webp",
+      "card": "/images/outbound-singapore-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Railay_Beach_5.jpg/1920px-Railay_Beach_5.jpg": {
+      "main": "/images/outbound-thailand.webp",
+      "card": "/images/outbound-thailand-card.webp",
+      "width": 1600,
+      "height": 958
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/4/42/Sunset_at_Railay_beach%2C_Krabi%2C_Thailand_%2837893931256%29.jpg": {
+      "main": "/images/outbound-thailand-gallery-1.webp",
+      "card": "/images/outbound-thailand-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Ha_Long_Bay%2C_Vietnam%2C_Rock_formations.jpg/1920px-Ha_Long_Bay%2C_Vietnam%2C_Rock_formations.jpg": {
+      "main": "/images/outbound-vietnam.webp",
+      "card": "/images/outbound-vietnam-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Ha_Long_Bay%2C_Vietnam%2C_Islands.jpg/1920px-Ha_Long_Bay%2C_Vietnam%2C_Islands.jpg": {
+      "main": "/images/outbound-vietnam-gallery-1.webp",
+      "card": "/images/outbound-vietnam-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Tegallalang_Rice_Terraces.jpg/1920px-Tegallalang_Rice_Terraces.jpg": {
+      "main": "/images/outbound-bali.webp",
+      "card": "/images/outbound-bali-card.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Tegallalang_Rice_Terrace.jpg/1920px-Tegallalang_Rice_Terrace.jpg": {
+      "main": "/images/outbound-bali-gallery-1.webp",
+      "card": "/images/outbound-bali-gallery-1.webp",
+      "width": 1200,
+      "height": 900
+    },
+    "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1600&q=80": {
+      "main": "/images/outbound-maldives.webp",
+      "card": "/images/outbound-maldives-card.webp",
+      "width": 1600,
+      "height": 2000
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Kinkaku-ji_the_Golden_Temple_in_Kyoto_overlooking_the_lake_-_high_rez.JPG/1920px-Kinkaku-ji_the_Golden_Temple_in_Kyoto_overlooking_the_lake_-_high_rez.JPG": {
+      "main": "/images/outbound-japan.webp",
+      "card": "/images/outbound-japan-card.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Shariden%2C_Kinkaku-ji%2C_Kyoto%2C_East_View_20190416_1.jpg/1920px-Shariden%2C_Kinkaku-ji%2C_Kyoto%2C_East_View_20190416_1.jpg": {
+      "main": "/images/outbound-japan-gallery-1.webp",
+      "card": "/images/outbound-japan-gallery-1.webp",
+      "width": 1200,
+      "height": 859
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Gyeonghoeru_%28Royal_Banquet_Hall%29_at_Gyeongbokgung_Palace%2C_Seoul.jpg/1920px-Gyeonghoeru_%28Royal_Banquet_Hall%29_at_Gyeongbokgung_Palace%2C_Seoul.jpg": {
+      "main": "/images/outbound-south-korea.webp",
+      "card": "/images/outbound-south-korea-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Hyangwonjeong_Pavilion_and_Chwihyanggyo_Bridge_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg/1920px-Hyangwonjeong_Pavilion_and_Chwihyanggyo_Bridge_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg": {
+      "main": "/images/outbound-south-korea-gallery-1.webp",
+      "card": "/images/outbound-south-korea-gallery-1.webp",
+      "width": 1200,
+      "height": 713
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/2/21/Le_Morne_Mauritius_tunliweb_02.jpg": {
+      "main": "/images/outbound-mauritius.webp",
+      "card": "/images/outbound-mauritius-card.webp",
+      "width": 1500,
+      "height": 1000
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Cape_Town_%28ZA%29%2C_Table_Mountain_--_2024_--_2821.jpg/1920px-Cape_Town_%28ZA%29%2C_Table_Mountain_--_2024_--_2821.jpg": {
+      "main": "/images/outbound-south-africa.webp",
+      "card": "/images/outbound-south-africa-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Cape_Town_%28ZA%29%2C_Table_Mountain_--_2024_--_2822.jpg/1920px-Cape_Town_%28ZA%29%2C_Table_Mountain_--_2024_--_2822.jpg": {
+      "main": "/images/outbound-south-africa-gallery-1.webp",
+      "card": "/images/outbound-south-africa-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Savannah_%2813993080595%29.jpg/1920px-Savannah_%2813993080595%29.jpg": {
+      "main": "/images/outbound-kenya.webp",
+      "card": "/images/outbound-kenya-card.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Male_Cheetahs%2C_Maasai_Mara_%2843941746162%29.jpg/1920px-Male_Cheetahs%2C_Maasai_Mara_%2843941746162%29.jpg": {
+      "main": "/images/outbound-kenya-gallery-1.webp",
+      "card": "/images/outbound-kenya-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Sydney_Opera_House_-_Dec_2008.jpg/1920px-Sydney_Opera_House_-_Dec_2008.jpg": {
+      "main": "/images/outbound-australia.webp",
+      "card": "/images/outbound-australia-card.webp",
+      "width": 1600,
+      "height": 884
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Sydney_Opera_House_01.jpg/1920px-Sydney_Opera_House_01.jpg": {
+      "main": "/images/outbound-australia-gallery-1.webp",
+      "card": "/images/outbound-australia-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Milford_Sound_in_Fiordland_National_Park_01.jpg/1920px-Milford_Sound_in_Fiordland_National_Park_01.jpg": {
+      "main": "/images/outbound-new-zealand.webp",
+      "card": "/images/outbound-new-zealand-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Milford_Sound_in_Fiordland_National_Park_03.jpg/1920px-Milford_Sound_in_Fiordland_National_Park_03.jpg": {
+      "main": "/images/outbound-new-zealand-gallery-1.webp",
+      "card": "/images/outbound-new-zealand-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Grand_Canyon_Horse_Shoe_Bend_MC.jpg/1920px-Grand_Canyon_Horse_Shoe_Bend_MC.jpg": {
+      "main": "/images/outbound-usa.webp",
+      "card": "/images/outbound-usa-card.webp",
+      "width": 1600,
+      "height": 788
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Grand_Canyon_Hopi_Point_with_rainbow_2013.jpg/1920px-Grand_Canyon_Hopi_Point_with_rainbow_2013.jpg": {
+      "main": "/images/outbound-usa-gallery-1.webp",
+      "card": "/images/outbound-usa-gallery-1.webp",
+      "width": 1200,
+      "height": 795
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Lake_Louise_03.jpg/1920px-Lake_Louise_03.jpg": {
+      "main": "/images/outbound-canada.webp",
+      "card": "/images/outbound-canada-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Banff_National_Park_%28AB%2C_Canada%29%2C_Lake_Louise_--_2022_--_2197.jpg/1920px-Banff_National_Park_%28AB%2C_Canada%29%2C_Lake_Louise_--_2022_--_2197.jpg": {
+      "main": "/images/outbound-canada-gallery-1.webp",
+      "card": "/images/outbound-canada-gallery-1.webp",
+      "width": 1200,
+      "height": 675
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Botafogo_Bay_and_Corcovado_viewed_from_Sugarloaf_Mountain%2C_Rio_de_Janeiro%2C_Brazil.jpg/1920px-Botafogo_Bay_and_Corcovado_viewed_from_Sugarloaf_Mountain%2C_Rio_de_Janeiro%2C_Brazil.jpg": {
+      "main": "/images/outbound-brazil.webp",
+      "card": "/images/outbound-brazil-card.webp",
+      "width": 1600,
+      "height": 943
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Rio_de_Janeiro_coastal_skyline_at_sunset%2C_Brazil.jpg/1920px-Rio_de_Janeiro_coastal_skyline_at_sunset%2C_Brazil.jpg": {
+      "main": "/images/outbound-brazil-gallery-1.webp",
+      "card": "/images/outbound-brazil-gallery-1.webp",
+      "width": 1200,
+      "height": 756
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Burgerbukta_Glacier%2C_Svalbard%2C_Arctic_%2819659822474%29.jpg/1920px-Burgerbukta_Glacier%2C_Svalbard%2C_Arctic_%2819659822474%29.jpg": {
+      "main": "/images/outbound-arctic.webp",
+      "card": "/images/outbound-arctic-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Burgerbukta_Glacier%2C_Svalbard%2C_Arctic_%2820288394741%29.jpg/1920px-Burgerbukta_Glacier%2C_Svalbard%2C_Arctic_%2820288394741%29.jpg": {
+      "main": "/images/outbound-arctic-gallery-1.webp",
+      "card": "/images/outbound-arctic-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/M_S_Expedition_in_Pl%C3%A9neau_Bay%2C_Antarctica_%286059331464%29.jpg/1920px-M_S_Expedition_in_Pl%C3%A9neau_Bay%2C_Antarctica_%286059331464%29.jpg": {
+      "main": "/images/outbound-antarctica.webp",
+      "card": "/images/outbound-antarctica-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Very_large_iceberg_south_side_Elephant_Island_Antarctica.jpg/1920px-Very_large_iceberg_south_side_Elephant_Island_Antarctica.jpg": {
+      "main": "/images/outbound-antarctica-gallery-1.webp",
+      "card": "/images/outbound-antarctica-gallery-1.webp",
+      "width": 1200,
+      "height": 900
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/The_Taj_Mahal_in_the_morning%2C_Agra%2C_Uttar_Pradesh%2C_India.jpg/1920px-The_Taj_Mahal_in_the_morning%2C_Agra%2C_Uttar_Pradesh%2C_India.jpg": {
+      "main": "/images/inbound-india.webp",
+      "card": "/images/inbound-india-card.webp",
+      "width": 1600,
+      "height": 1064
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hawa_Mahal_east_facade_%2814-07-2022%29.jpg/1920px-Hawa_Mahal_east_facade_%2814-07-2022%29.jpg": {
+      "main": "/images/inbound-india-gallery-1.webp",
+      "card": "/images/inbound-india-gallery-1-card.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Varanasi_Munshi_Ghat3.jpg/1920px-Varanasi_Munshi_Ghat3.jpg": {
+      "main": "/images/inbound-india-gallery-2.webp",
+      "card": "/images/inbound-india-gallery-2-card.webp",
+      "width": 1600,
+      "height": 1116
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Boudhanath_stupa%2C_Kathmandu_01.jpg/1920px-Boudhanath_stupa%2C_Kathmandu_01.jpg": {
+      "main": "/images/inbound-nepal.webp",
+      "card": "/images/inbound-nepal-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Boudhanath_moonlight_2015-09-29.jpg/1920px-Boudhanath_moonlight_2015-09-29.jpg": {
+      "main": "/images/inbound-nepal-gallery-1.webp",
+      "card": "/images/inbound-nepal-gallery-1.webp",
+      "width": 1200,
+      "height": 801
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Boudha_Stupa_2018_04.jpg/1920px-Boudha_Stupa_2018_04.jpg": {
+      "main": "/images/inbound-nepal-gallery-2.webp",
+      "card": "/images/inbound-nepal-gallery-2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Nine_arch_bridge%2C_ella.jpg/1920px-Nine_arch_bridge%2C_ella.jpg": {
+      "main": "/images/inbound-sri-lanka.webp",
+      "card": "/images/inbound-sri-lanka-card.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Nine_arch_bridge%2C_Ella%2C_Sri_lanka.jpg/1920px-Nine_arch_bridge%2C_Ella%2C_Sri_lanka.jpg": {
+      "main": "/images/inbound-sri-lanka-gallery-1.webp",
+      "card": "/images/inbound-sri-lanka-gallery-1.webp",
+      "width": 1200,
+      "height": 724
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Nine-Arch_Bridge_in_Sri_Lanka.jpg/1920px-Nine-Arch_Bridge_in_Sri_Lanka.jpg": {
+      "main": "/images/inbound-sri-lanka-gallery-2.webp",
+      "card": "/images/inbound-sri-lanka-gallery-2.webp",
+      "width": 1200,
+      "height": 900
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Bhutan-Paro-136-Taktshang-Tigernest-gje.jpg/1920px-Bhutan-Paro-136-Taktshang-Tigernest-gje.jpg": {
+      "main": "/images/inbound-bhutan.webp",
+      "card": "/images/inbound-bhutan-card.webp",
+      "width": 1600,
+      "height": 1067
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Taktsang_Monastery%2C_Bhutan_01.jpg/1920px-Taktsang_Monastery%2C_Bhutan_01.jpg": {
+      "main": "/images/inbound-bhutan-gallery-1.webp",
+      "card": "/images/inbound-bhutan-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Paro_Taktsang_trail_01.jpg/1920px-Paro_Taktsang_trail_01.jpg": {
+      "main": "/images/inbound-bhutan-gallery-2.webp",
+      "card": "/images/inbound-bhutan-gallery-2.webp",
+      "width": 1200,
+      "height": 800
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Agra_03-2016_06_Taj_Mahal_complex.jpg/1920px-Agra_03-2016_06_Taj_Mahal_complex.jpg": {
+      "main": "/images/inbound-india-golden-triangle-gallery-1.webp",
+      "card": "/images/inbound-india-golden-triangle-gallery-1.webp",
+      "width": 1200,
+      "height": 750
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/1920px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg": {
+      "main": "/images/inbound-india-golden-triangle-gallery-2.webp",
+      "card": "/images/inbound-india-golden-triangle-gallery-2.webp",
+      "width": 1200,
+      "height": 900
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Rajasthan-Lakes%26Palaces_39.jpg/1920px-Rajasthan-Lakes%26Palaces_39.jpg": {
+      "main": "/images/inbound-india-rajasthan.webp",
+      "card": "/images/inbound-india-rajasthan-card.webp",
+      "width": 1600,
+      "height": 1071
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Rajasthan-Lakes%26Palaces_25.jpg/1920px-Rajasthan-Lakes%26Palaces_25.jpg": {
+      "main": "/images/inbound-india-rajasthan-gallery-1.webp",
+      "card": "/images/inbound-india-rajasthan-gallery-1.webp",
+      "width": 1200,
+      "height": 803
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/a/ab/Scindia_Ghat_in_morning%2C_Varanasi%2C_Uttar_Pradesh%2C_India_%282012%29.jpg": {
+      "main": "/images/inbound-india-varanasi-gallery-1.webp",
+      "card": "/images/inbound-india-varanasi-gallery-1.webp",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  "pathDimensions": {
+    "/images/home-hero.webp": {
+      "width": 1600,
+      "height": 901
+    },
+    "/images/home-hero-card.webp": {
+      "width": 800,
+      "height": 450
+    },
+    "/images/intro-editorial.webp": {
+      "width": 1200,
+      "height": 876
+    },
+    "/images/about-hero.webp": {
+      "width": 1600,
+      "height": 673
+    },
+    "/images/about-hero-card.webp": {
+      "width": 800,
+      "height": 336
+    },
+    "/images/wedding-palace.webp": {
+      "width": 1600,
+      "height": 547
+    },
+    "/images/wedding-palace-card.webp": {
+      "width": 800,
+      "height": 273
+    },
+    "/images/wedding-beach.webp": {
+      "width": 1600,
+      "height": 1064
+    },
+    "/images/wedding-beach-card.webp": {
+      "width": 800,
+      "height": 532
+    },
+    "/images/wedding-mountain.webp": {
+      "width": 1600,
+      "height": 898
+    },
+    "/images/wedding-mountain-card.webp": {
+      "width": 800,
+      "height": 449
+    },
+    "/images/wedding-international.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/wedding-international-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/domestic-kashmir.webp": {
+      "width": 1600,
+      "height": 1082
+    },
+    "/images/domestic-kashmir-card.webp": {
+      "width": 800,
+      "height": 541
+    },
+    "/images/domestic-kashmir-gallery-1.webp": {
+      "width": 1600,
+      "height": 1006
+    },
+    "/images/domestic-kashmir-gallery-1-card.webp": {
+      "width": 800,
+      "height": 503
+    },
+    "/images/domestic-kashmir-gallery-2.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/domestic-kashmir-gallery-3.webp": {
+      "width": 1200,
+      "height": 900
+    },
+    "/images/domestic-ladakh.webp": {
+      "width": 1600,
+      "height": 403
+    },
+    "/images/domestic-ladakh-card.webp": {
+      "width": 800,
+      "height": 201
+    },
+    "/images/domestic-ladakh-gallery-2.webp": {
+      "width": 1200,
+      "height": 474
+    },
+    "/images/domestic-ladakh-gallery-3.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/domestic-rajasthan.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/domestic-rajasthan-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/domestic-rajasthan-gallery-2.webp": {
+      "width": 1200,
+      "height": 675
+    },
+    "/images/domestic-rajasthan-gallery-3.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/domestic-kerala.webp": {
+      "width": 1600,
+      "height": 900
+    },
+    "/images/domestic-kerala-card.webp": {
+      "width": 800,
+      "height": 450
+    },
+    "/images/domestic-kerala-gallery-1.webp": {
+      "width": 1600,
+      "height": 1052
+    },
+    "/images/domestic-kerala-gallery-1-card.webp": {
+      "width": 800,
+      "height": 526
+    },
+    "/images/domestic-kerala-gallery-2.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/domestic-kerala-gallery-3.webp": {
+      "width": 1200,
+      "height": 900
+    },
+    "/images/domestic-goa.webp": {
+      "width": 1271,
+      "height": 902
+    },
+    "/images/domestic-goa-card.webp": {
+      "width": 800,
+      "height": 568
+    },
+    "/images/domestic-goa-gallery-1.webp": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/images/domestic-goa-gallery-1-card.webp": {
+      "width": 800,
+      "height": 600
+    },
+    "/images/domestic-goa-gallery-2.webp": {
+      "width": 1200,
+      "height": 803
+    },
+    "/images/domestic-himachal-pradesh.webp": {
+      "width": 1600,
+      "height": 900
+    },
+    "/images/domestic-himachal-pradesh-card.webp": {
+      "width": 800,
+      "height": 450
+    },
+    "/images/domestic-himachal-pradesh-gallery-1.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/domestic-himachal-pradesh-gallery-1-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/domestic-himachal-pradesh-gallery-2.webp": {
+      "width": 1200,
+      "height": 750
+    },
+    "/images/domestic-himachal-pradesh-gallery-3.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/domestic-uttarakhand.webp": {
+      "width": 1600,
+      "height": 960
+    },
+    "/images/domestic-uttarakhand-card.webp": {
+      "width": 800,
+      "height": 480
+    },
+    "/images/domestic-uttarakhand-gallery-1.webp": {
+      "width": 1200,
+      "height": 673
+    },
+    "/images/domestic-sikkim.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/domestic-sikkim-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/domestic-sikkim-gallery-1.webp": {
+      "width": 1200,
+      "height": 836
+    },
+    "/images/domestic-sikkim-gallery-2.webp": {
+      "width": 1200,
+      "height": 629
+    },
+    "/images/domestic-meghalaya.webp": {
+      "width": 1600,
+      "height": 1205
+    },
+    "/images/domestic-meghalaya-card.webp": {
+      "width": 800,
+      "height": 603
+    },
+    "/images/domestic-meghalaya-gallery-1.webp": {
+      "width": 1200,
+      "height": 900
+    },
+    "/images/domestic-meghalaya-gallery-2.webp": {
+      "width": 1200,
+      "height": 922
+    },
+    "/images/domestic-assam.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/domestic-assam-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/domestic-assam-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/domestic-gujarat.webp": {
+      "width": 1600,
+      "height": 900
+    },
+    "/images/domestic-gujarat-card.webp": {
+      "width": 800,
+      "height": 450
+    },
+    "/images/domestic-gujarat-gallery-1.webp": {
+      "width": 1200,
+      "height": 900
+    },
+    "/images/domestic-odisha.webp": {
+      "width": 1600,
+      "height": 968
+    },
+    "/images/domestic-odisha-card.webp": {
+      "width": 800,
+      "height": 484
+    },
+    "/images/domestic-odisha-gallery-1.webp": {
+      "width": 1200,
+      "height": 876
+    },
+    "/images/outbound-switzerland.webp": {
+      "width": 1600,
+      "height": 1071
+    },
+    "/images/outbound-switzerland-card.webp": {
+      "width": 800,
+      "height": 536
+    },
+    "/images/outbound-switzerland-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-switzerland-gallery-2.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-france.webp": {
+      "width": 1600,
+      "height": 1025
+    },
+    "/images/outbound-france-card.webp": {
+      "width": 800,
+      "height": 513
+    },
+    "/images/outbound-france-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-france-gallery-2.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-italy.webp": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/images/outbound-italy-card.webp": {
+      "width": 800,
+      "height": 600
+    },
+    "/images/outbound-italy-gallery-1.webp": {
+      "width": 1200,
+      "height": 900
+    },
+    "/images/outbound-italy-gallery-2.webp": {
+      "width": 1200,
+      "height": 900
+    },
+    "/images/outbound-greece.webp": {
+      "width": 1600,
+      "height": 964
+    },
+    "/images/outbound-greece-card.webp": {
+      "width": 800,
+      "height": 482
+    },
+    "/images/outbound-greece-gallery-1.webp": {
+      "width": 1200,
+      "height": 641
+    },
+    "/images/outbound-greece-gallery-2.webp": {
+      "width": 1200,
+      "height": 768
+    },
+    "/images/outbound-spain.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/outbound-spain-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/outbound-spain-gallery-1.webp": {
+      "width": 1200,
+      "height": 861
+    },
+    "/images/outbound-iceland.webp": {
+      "width": 1600,
+      "height": 1068
+    },
+    "/images/outbound-iceland-card.webp": {
+      "width": 800,
+      "height": 534
+    },
+    "/images/outbound-iceland-gallery-1.webp": {
+      "width": 1200,
+      "height": 799
+    },
+    "/images/outbound-norway.webp": {
+      "width": 1600,
+      "height": 898
+    },
+    "/images/outbound-norway-card.webp": {
+      "width": 800,
+      "height": 449
+    },
+    "/images/outbound-norway-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-dubai.webp": {
+      "width": 1600,
+      "height": 1068
+    },
+    "/images/outbound-dubai-card.webp": {
+      "width": 800,
+      "height": 534
+    },
+    "/images/outbound-dubai-gallery-1.webp": {
+      "width": 1200,
+      "height": 799
+    },
+    "/images/outbound-singapore.webp": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/images/outbound-singapore-card.webp": {
+      "width": 800,
+      "height": 600
+    },
+    "/images/outbound-singapore-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-thailand.webp": {
+      "width": 1600,
+      "height": 958
+    },
+    "/images/outbound-thailand-card.webp": {
+      "width": 800,
+      "height": 479
+    },
+    "/images/outbound-thailand-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-vietnam.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/outbound-vietnam-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/outbound-vietnam-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-bali.webp": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/images/outbound-bali-card.webp": {
+      "width": 800,
+      "height": 600
+    },
+    "/images/outbound-bali-gallery-1.webp": {
+      "width": 1200,
+      "height": 900
+    },
+    "/images/outbound-maldives.webp": {
+      "width": 1600,
+      "height": 2000
+    },
+    "/images/outbound-maldives-card.webp": {
+      "width": 800,
+      "height": 1000
+    },
+    "/images/outbound-japan.webp": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/images/outbound-japan-card.webp": {
+      "width": 800,
+      "height": 600
+    },
+    "/images/outbound-japan-gallery-1.webp": {
+      "width": 1200,
+      "height": 859
+    },
+    "/images/outbound-south-korea.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/outbound-south-korea-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/outbound-south-korea-gallery-1.webp": {
+      "width": 1200,
+      "height": 713
+    },
+    "/images/outbound-mauritius.webp": {
+      "width": 1500,
+      "height": 1000
+    },
+    "/images/outbound-mauritius-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/outbound-south-africa.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/outbound-south-africa-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/outbound-south-africa-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-kenya.webp": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/images/outbound-kenya-card.webp": {
+      "width": 800,
+      "height": 600
+    },
+    "/images/outbound-kenya-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-australia.webp": {
+      "width": 1600,
+      "height": 884
+    },
+    "/images/outbound-australia-card.webp": {
+      "width": 800,
+      "height": 442
+    },
+    "/images/outbound-australia-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-new-zealand.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/outbound-new-zealand-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/outbound-new-zealand-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-usa.webp": {
+      "width": 1600,
+      "height": 788
+    },
+    "/images/outbound-usa-card.webp": {
+      "width": 800,
+      "height": 394
+    },
+    "/images/outbound-usa-gallery-1.webp": {
+      "width": 1200,
+      "height": 795
+    },
+    "/images/outbound-canada.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/outbound-canada-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/outbound-canada-gallery-1.webp": {
+      "width": 1200,
+      "height": 675
+    },
+    "/images/outbound-brazil.webp": {
+      "width": 1600,
+      "height": 943
+    },
+    "/images/outbound-brazil-card.webp": {
+      "width": 800,
+      "height": 471
+    },
+    "/images/outbound-brazil-gallery-1.webp": {
+      "width": 1200,
+      "height": 756
+    },
+    "/images/outbound-arctic.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/outbound-arctic-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/outbound-arctic-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/outbound-antarctica.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/outbound-antarctica-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/outbound-antarctica-gallery-1.webp": {
+      "width": 1200,
+      "height": 900
+    },
+    "/images/inbound-india.webp": {
+      "width": 1600,
+      "height": 1064
+    },
+    "/images/inbound-india-card.webp": {
+      "width": 800,
+      "height": 532
+    },
+    "/images/inbound-india-gallery-1.webp": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/images/inbound-india-gallery-1-card.webp": {
+      "width": 800,
+      "height": 600
+    },
+    "/images/inbound-india-gallery-2.webp": {
+      "width": 1600,
+      "height": 1116
+    },
+    "/images/inbound-india-gallery-2-card.webp": {
+      "width": 800,
+      "height": 558
+    },
+    "/images/inbound-nepal.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/inbound-nepal-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/inbound-nepal-gallery-1.webp": {
+      "width": 1200,
+      "height": 801
+    },
+    "/images/inbound-nepal-gallery-2.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/inbound-sri-lanka.webp": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/images/inbound-sri-lanka-card.webp": {
+      "width": 800,
+      "height": 600
+    },
+    "/images/inbound-sri-lanka-gallery-1.webp": {
+      "width": 1200,
+      "height": 724
+    },
+    "/images/inbound-sri-lanka-gallery-2.webp": {
+      "width": 1200,
+      "height": 900
+    },
+    "/images/inbound-bhutan.webp": {
+      "width": 1600,
+      "height": 1067
+    },
+    "/images/inbound-bhutan-card.webp": {
+      "width": 800,
+      "height": 533
+    },
+    "/images/inbound-bhutan-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/inbound-bhutan-gallery-2.webp": {
+      "width": 1200,
+      "height": 800
+    },
+    "/images/inbound-india-golden-triangle-gallery-1.webp": {
+      "width": 1200,
+      "height": 750
+    },
+    "/images/inbound-india-golden-triangle-gallery-2.webp": {
+      "width": 1200,
+      "height": 900
+    },
+    "/images/inbound-india-rajasthan.webp": {
+      "width": 1600,
+      "height": 1071
+    },
+    "/images/inbound-india-rajasthan-card.webp": {
+      "width": 800,
+      "height": 535
+    },
+    "/images/inbound-india-rajasthan-gallery-1.webp": {
+      "width": 1200,
+      "height": 803
+    },
+    "/images/inbound-india-varanasi-gallery-1.webp": {
+      "width": 1200,
+      "height": 800
+    }
+  }
+}

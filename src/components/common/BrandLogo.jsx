@@ -14,6 +14,8 @@ export default function BrandLogo({
   markOnly = false,
 }) {
   const src = markOnly ? mantraMark : mantraLogoFull;
+  const imgWidth = markOnly ? 500 : 820;
+  const imgHeight = markOnly ? 500 : 312;
 
   return (
     <span
@@ -24,6 +26,10 @@ export default function BrandLogo({
       <img
         src={src}
         alt="Mantra Experiences LLP — Travel New Path"
+        width={imgWidth}
+        height={imgHeight}
+        loading="lazy"
+        decoding="async"
         className="brand-logo__img"
       />
     </span>

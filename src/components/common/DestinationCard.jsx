@@ -13,7 +13,7 @@ export default function DestinationCard({ destination, variant = 'standard' }) {
   return (
     <article className={`dest-card dest-card--${variant} dest-card--cat-${destination.category}`}>
       <Link to={detailUrl} className="dest-card__media media-frame">
-        <SafeImage src={destination.heroImage} alt={destination.heroAlt} />
+        <SafeImage src={destination.cardImage || destination.heroImage} alt={destination.heroAlt} />
         <span className="dest-card__region">{destination.region}</span>
       </Link>
 

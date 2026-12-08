@@ -8,28 +8,34 @@ import SafeImage from '../components/common/SafeImage';
 import Reveal from '../components/common/Reveal';
 import CtaBanner from '../components/common/CtaBanner';
 import { INBOUND_COUNTRIES, INDIA_INBOUND_SUBDESTINATIONS } from '../data/destinationsInbound';
+import { OUTBOUND_DESTINATIONS } from '../data/destinationsOutbound';
 import { useEnquiry } from '../context/EnquiryContext';
 import './ListingPages.css';
 
 export default function InboundPage() {
   const { openEnquiry } = useEnquiry();
-  const indiaLead = INBOUND_COUNTRIES[0];
+  const maldivesOutbound = OUTBOUND_DESTINATIONS.find((d) => d.slug === 'maldives');
+  const inboundShowcaseCountries = [...INBOUND_COUNTRIES, maldivesOutbound].filter(Boolean);
 
   return (
     <>
       <PageMeta
         title="Inbound Travel — India, Nepal, Sri Lanka, Bhutan & Maldives"
-        description="Dedicated inbound ground-handling and bespoke subcontinent journeys across India, Nepal, Sri Lanka, Bhutan, and Maldives for international guests."
-        path="/inbound"
-        image={indiaLead.heroImage}
+        description="Dedicated inbound ground handling and bespoke South Asia tours across India, Nepal, Sri Lanka, Bhutan, and Maldives crafted for global guests."
+        path="/inbound/"
+        ogSlug="inbound"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Inbound Travel', path: '/inbound/' },
+        ]}
       />
 
       <PageHero
         eyebrow="Inbound Travel · South Asia"
         title="Welcoming global travellers to India & its neighbours."
         subtitle="Seamless regional hosting, vetted heritage properties, multilingual private guides, and curated subcontinent routes across India, Nepal, Sri Lanka, Bhutan, and Maldives."
-        image={indiaLead.heroImage}
-        imageAlt={indiaLead.heroAlt}
+        image={INBOUND_COUNTRIES[0].heroImage}
+        imageAlt={INBOUND_COUNTRIES[0].heroAlt}
       >
         <button
           type="button"
@@ -53,8 +59,8 @@ export default function InboundPage() {
           </Reveal>
 
           <div className="dest-grid">
-            {INBOUND_COUNTRIES.map((country) => (
-              <DestinationCard key={country.slug} destination={country} />
+            {inboundShowcaseCountries.map((country) => (
+              <DestinationCard key={`${country.category}-${country.slug}`} destination={country} />
             ))}
           </div>
         </div>
@@ -76,11 +82,11 @@ export default function InboundPage() {
             {INDIA_INBOUND_SUBDESTINATIONS.map((sub) => (
               <Link
                 key={sub.slug}
-                to={`/destinations/inbound/${sub.slug}`}
+                to={`/destinations/inbound/${sub.slug}/`}
                 className="inbound-sub-card"
               >
                 <div className="inbound-sub-card__img media-frame">
-                  <SafeImage src={sub.heroImage} alt={sub.heroAlt} />
+                  <SafeImage src={sub.cardImage || sub.heroImage} alt={sub.heroAlt} />
                 </div>
                 <div className="inbound-sub-card__body">
                   <span>{sub.region}</span>

@@ -1,4 +1,4 @@
-import { SITE_URL } from '../config/site';
+import { SITE_URL, buildCanonicalUrl } from '../config/site';
 
 export const COMPANY = {
   name: 'Mantra Experiences LLP',
@@ -24,6 +24,11 @@ export const COMPANY = {
       id: 'faridabad',
       city: 'Faridabad',
       label: 'Faridabad Office',
+      streetAddress: '501, T-39, B.P.T.P. Park II, Sector 76',
+      addressLocality: 'Faridabad',
+      addressRegion: 'Haryana',
+      postalCode: '121004',
+      addressCountry: 'IN',
       addressLines: [
         '501, T-39, B.P.T.P. Park II,',
         'Sector 76, Faridabad,',
@@ -39,6 +44,11 @@ export const COMPANY = {
       id: 'mawana',
       city: 'Mawana',
       label: 'Mawana Office',
+      streetAddress: '1623 Hiralal, Mawana',
+      addressLocality: 'Meerut',
+      addressRegion: 'Uttar Pradesh',
+      postalCode: '250401',
+      addressCountry: 'IN',
       addressLines: [
         '1623 Hiralal,',
         'Mawana, Meerut,',
@@ -79,7 +89,46 @@ export const COMPANY = {
       'Under his leadership vision, Mantra Experiences aims to make every journey more meaningful through attention to detail, dependable service, and a commitment to customer satisfaction.',
     ],
   },
-  // Verified testimonials live in src/data/testimonials.js
   leadership: [],
   testimonials: [],
 };
+
+export function buildTravelAgencySchema(pagePath = '/') {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TravelAgency',
+    name: COMPANY.name,
+    url: buildCanonicalUrl(pagePath),
+    logo: `${SITE_URL}/favicon.png`,
+    image: `${SITE_URL}/og-image.jpg`,
+    telephone: [COMPANY.phones.primary, COMPANY.phones.alternate],
+    email: COMPANY.emails.primary,
+    sameAs: [COMPANY.social.instagram, COMPANY.social.facebook, COMPANY.social.linkedin],
+    areaServed: [
+      ...COMPANY.serviceRegions.map((city) => ({ '@type': 'City', name: city })),
+      { '@type': 'Country', name: 'India' },
+    ],
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '10:00',
+        closes: '18:00',
+      },
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Saturday'],
+        opens: '08:00',
+        closes: '12:00',
+      },
+    ],
+    address: COMPANY.offices.map((o) => ({
+      '@type': 'PostalAddress',
+      streetAddress: o.streetAddress,
+      addressLocality: o.addressLocality,
+      addressRegion: o.addressRegion,
+      postalCode: o.postalCode,
+      addressCountry: o.addressCountry,
+    })),
+  };
+}

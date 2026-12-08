@@ -1,18 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Compass, Globe2, MapPin, HeartHandshake, Briefcase } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Compass, Globe2, MapPin, HeartHandshake, Briefcase, Lock, Sparkles } from 'lucide-react';
 import PageMeta from '../components/common/PageMeta';
 import SafeImage from '../components/common/SafeImage';
 import Reveal from '../components/common/Reveal';
 import CtaBanner from '../components/common/CtaBanner';
 import DestinationCard from '../components/common/DestinationCard';
 import TestimonialsSection from '../components/common/TestimonialsSection';
-import { COMPANY } from '../data/company';
-import { buildCanonicalUrl } from '../config/site';
+import { COMPANY, buildTravelAgencySchema } from '../data/company';
 import { DOMESTIC_DESTINATIONS } from '../data/destinationsDomestic';
 import { OUTBOUND_DESTINATIONS } from '../data/destinationsOutbound';
 import { INBOUND_COUNTRIES } from '../data/destinationsInbound';
+import { SPECIAL_PACKAGES } from '../data/specialPackagesData';
+import { getDestinationUrl } from '../data/destinationsIndex';
 import {
   HERO_MEDIA,
   WHY_MANTRA_PILLARS,
@@ -21,6 +22,10 @@ import {
   MICE_CAPABILITIES,
 } from '../data/servicesData';
 import { useEnquiry } from '../context/EnquiryContext';
+import PackageCard from '../components/itineraries/PackageCard';
+import { fetchPublicItineraries } from '../services/itinerariesApi';
+import { isWeddingItinerary, subscribeItinerarySync } from '../utils/weddingHelpers';
+import './ItineraryPages.css';
 import './HomePage.css';
 
 const JOURNEY_PRACTICES = [
@@ -30,7 +35,7 @@ const JOURNEY_PRACTICES = [
     title: 'Domestic Travel',
     subtitle: 'Kashmir · Ladakh · Rajasthan · Kerala · Northeast',
     description: 'Thoughtfully paced journeys across India’s mountain valleys, heritage forts, backwaters, and coastal retreats.',
-    to: '/domestic',
+    to: '/domestic/',
     icon: MapPin,
   },
   {
@@ -39,7 +44,7 @@ const JOURNEY_PRACTICES = [
     title: 'Outbound Travel',
     subtitle: 'Europe · Asia · Middle East · Africa · Americas · Polar',
     description: 'Bespoke international itineraries spanning alpine rail routes, island lagoons, safaris, and Arctic & Antarctic voyages.',
-    to: '/outbound',
+    to: '/outbound/',
     icon: Globe2,
   },
   {
@@ -48,7 +53,7 @@ const JOURNEY_PRACTICES = [
     title: 'Inbound Travel',
     subtitle: 'India · Nepal · Sri Lanka · Bhutan · Maldives',
     description: 'Warm, reliable ground-handling and cultural curation for international travellers arriving across the subcontinent.',
-    to: '/inbound',
+    to: '/inbound/',
     icon: Compass,
   },
   {
@@ -57,7 +62,7 @@ const JOURNEY_PRACTICES = [
     title: 'Destination Weddings',
     subtitle: 'Palace · Coastal · Mountain · International Venues',
     description: 'Dedicated guest travel logistics, room-block coordination, and celebration travel planning for milestone weddings.',
-    to: '/destination-weddings',
+    to: '/destination-weddings/',
     icon: HeartHandshake,
   },
   {
@@ -66,8 +71,17 @@ const JOURNEY_PRACTICES = [
     title: 'Meetings & Incentive',
     subtitle: 'Corporate Offsites · Reward Travel · Team Programmes',
     description: 'Goal-driven corporate meetings, executive retreats, and employee incentive journeys tailored to your organisation.',
-    to: '/meetings-incentive',
+    to: '/meetings-incentive/',
     icon: Briefcase,
+  },
+  {
+    num: '06',
+    accent: 'domestic',
+    title: 'Special Packages',
+    subtitle: 'Senior Citizen · Ladies · Honeymoon · Spiritual · Adventure · Wellness',
+    description: '16 curated travel styles tailored around your group, age, comfort pace, and personal interests with live packages.',
+    to: '/special-packages/',
+    icon: Sparkles,
   },
 ];
 
@@ -98,6 +112,25 @@ export default function HomePage() {
   const { openEnquiry } = useEnquiry();
   const shouldReduceMotion = useReducedMotion();
   const [outboundTab, setOutboundTab] = useState('europe');
+  const [weddingPackages, setWeddingPackages] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+    const loadWeddingPackages = () => {
+      fetchPublicItineraries()
+        .then(({ items }) => {
+          if (!active) return;
+          setWeddingPackages((items || []).filter(isWeddingItinerary).slice(0, 3));
+        })
+        .catch(() => {});
+    };
+    loadWeddingPackages();
+    const unsubscribe = subscribeItinerarySync(loadWeddingPackages);
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
 
   const domesticShow = DOMESTIC_DESTINATIONS.slice(0, 3); // Kashmir, Ladakh, Rajasthan
   const activeTabGroup = OUTBOUND_TABS.find((t) => t.id === outboundTab) || OUTBOUND_TABS[0];
@@ -114,27 +147,20 @@ export default function HomePage() {
     OUTBOUND_DESTINATIONS.find((d) => d.slug === 'japan'),
   ].filter(Boolean);
 
-  const orgSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'TravelAgency',
-    name: COMPANY.name,
-    url: buildCanonicalUrl('/'),
-    telephone: COMPANY.phones.primary,
-    email: COMPANY.emails.primary,
-    sameAs: [COMPANY.social.instagram, COMPANY.social.facebook, COMPANY.social.linkedin],
-    address: COMPANY.offices.map((o) => ({
-      '@type': 'PostalAddress',
-      streetAddress: o.addressLines.join(' '),
-      addressCountry: 'IN',
-    })),
-  };
+  const inboundMosaic = [
+    ...INBOUND_COUNTRIES,
+    OUTBOUND_DESTINATIONS.find((d) => d.slug === 'maldives'),
+  ].filter(Boolean);
+
+  const orgSchema = buildTravelAgencySchema('/');
 
   return (
     <>
       <PageMeta
-        title=""
-        description="From journeys across India to extraordinary experiences around the world, we bring thoughtfully curated travel experiences to life."
+        title="Mantra Experiences LLP | Domestic, International & Inbound Tours, Destination Weddings, MICE"
+        description="Curated domestic, international & inbound tours, destination weddings, and corporate MICE travel planned from Faridabad & Delhi NCR across India."
         path="/"
+        ogSlug="home"
         structuredData={orgSchema}
       />
 
@@ -170,6 +196,9 @@ export default function HomePage() {
               <a href="#explore-journeys" className="btn btn--primary">
                 Explore Our Journeys <ArrowRight size={16} />
               </a>
+              <Link to="/special-packages/" className="btn btn--outline-light">
+                Special Packages
+              </Link>
               <button
                 type="button"
                 className="btn btn--outline-light"
@@ -181,12 +210,17 @@ export default function HomePage() {
           </motion.div>
         </div>
 
-        <div className="home-hero__meta container" aria-hidden="true">
-          <span>Domestic India</span>
-          <span>International Outbound</span>
-          <span>Inbound Subcontinent</span>
-          <span>Destination Weddings</span>
-          <span>Meetings &amp; Incentive</span>
+        <div className="home-hero__meta container">
+          <div className="home-hero__practices" aria-hidden="true">
+            <span>Domestic India</span>
+            <span>International Outbound</span>
+            <span>Inbound Subcontinent</span>
+            <span>Destination Weddings</span>
+            <span>Meetings &amp; Incentive</span>
+          </div>
+          <Link to="/admin/" className="hero-admin-pill">
+            <Lock size={13} /> Admin Portal
+          </Link>
         </div>
       </section>
 
@@ -202,7 +236,7 @@ export default function HomePage() {
               Mantra Experiences LLP is an Indian travel house built for travellers and organisations who value thoughtful pacing over hurried checklists. Whether designing a private family circuit in Kashmir, welcoming international visitors into Rajasthan and Bhutan, or managing travel logistics for a hundred-room celebration, we plan every mile personally.
             </p>
             <div className="home-intro__links">
-              <Link to="/about" className="editorial-link">
+              <Link to="/about/" className="editorial-link">
                 Discover Our Philosophy <ArrowUpRight size={15} />
               </Link>
               <button
@@ -233,7 +267,7 @@ export default function HomePage() {
           <Reveal className="section-header-split">
             <div>
               <span className="eyebrow">Explore Our Journeys</span>
-              <h2 className="section-title">Five dedicated travel practices.</h2>
+              <h2 className="section-title">Six dedicated travel practices.</h2>
             </div>
             <p className="lead-copy">
               Every service line is handled with dedicated route knowledge, curated property partnerships, and responsive end-to-end support.
@@ -294,14 +328,14 @@ export default function HomePage() {
                   { label: 'Heritage', tone: 'orange' },
                   { label: 'Wildlife & Nature', tone: 'green' },
                 ].map((tag) => (
-                  <Link key={tag.label} to="/domestic" className={`region-tag region-tag--${tag.tone}`}>
+                  <Link key={tag.label} to="/domestic/" className={`region-tag region-tag--${tag.tone}`}>
                     {tag.label}
                   </Link>
                 ))}
               </div>
 
               <div className="home-domestic__cta">
-                <Link to="/domestic" className="btn btn--navy">
+                <Link to="/domestic/" className="btn btn--navy">
                   Browse All Domestic Destinations <ArrowRight size={16} />
                 </Link>
               </div>
@@ -326,7 +360,7 @@ export default function HomePage() {
               <span className="eyebrow">Outbound Travel</span>
               <h2 className="section-title">Worldwide horizons, including the Polar regions.</h2>
             </div>
-            <Link to="/outbound" className="editorial-link">
+            <Link to="/outbound/" className="editorial-link">
               View All International Destinations <ArrowUpRight size={15} />
             </Link>
           </Reveal>
@@ -350,11 +384,11 @@ export default function HomePage() {
             {outboundShow.map((dest) => (
               <Link
                 key={dest.slug}
-                to={`/destinations/outbound/${dest.slug}`}
+                to={`/destinations/outbound/${dest.slug}/`}
                 className="outbound-tile"
               >
                 <div className="outbound-tile__media media-frame">
-                  <SafeImage src={dest.heroImage} alt={dest.heroAlt} />
+                  <SafeImage src={dest.cardImage || dest.heroImage} alt={dest.heroAlt} />
                 </div>
                 <div className="outbound-tile__info">
                   <span className="outbound-tile__region">{dest.region}</span>
@@ -375,20 +409,20 @@ export default function HomePage() {
               <span className="eyebrow">Inbound Travel</span>
               <h2 className="section-title">Welcoming the world to South Asia.</h2>
             </div>
-            <Link to="/inbound" className="editorial-link">
+            <Link to="/inbound/" className="editorial-link">
               Explore Inbound Programmes <ArrowUpRight size={15} />
             </Link>
           </Reveal>
 
           <div className="inbound-mosaic">
-            {INBOUND_COUNTRIES.map((country, idx) => (
+            {inboundMosaic.map((country, idx) => (
               <Reveal
-                key={country.slug}
+                key={`${country.category}-${country.slug}`}
                 delay={idx * 0.06}
                 className={`inbound-mosaic__item ${idx === 0 ? 'inbound-mosaic__item--feature' : ''}`}
               >
-                <Link to={`/destinations/inbound/${country.slug}`} className="inbound-card media-frame">
-                  <SafeImage src={country.heroImage} alt={country.heroAlt} />
+                <Link to={getDestinationUrl(country)} className="inbound-card media-frame">
+                  <SafeImage src={country.cardImage || country.heroImage} alt={country.heroAlt} />
                   <div className="inbound-card__overlay" />
                   <div className="inbound-card__content">
                     <span>{country.region}</span>
@@ -437,7 +471,7 @@ export default function HomePage() {
               ))}
             </ul>
             <div className="home-weddings__actions">
-              <Link to="/destination-weddings" className="btn btn--navy">
+              <Link to="/destination-weddings/" className="btn btn--navy">
                 Explore Wedding Capabilities
               </Link>
               <button
@@ -450,6 +484,25 @@ export default function HomePage() {
             </div>
           </Reveal>
         </div>
+
+        {weddingPackages.length > 0 && (
+          <div className="container home-weddings-live">
+            <div className="home-weddings-live__head">
+              <div>
+                <span className="eyebrow">Live Wedding Buyout Plans</span>
+                <h3>Curated celebration packages ready to customise.</h3>
+              </div>
+              <Link to="/destination-weddings/#live-wedding-packages" className="editorial-link editorial-link--dark">
+                View All Wedding Packages <ArrowUpRight size={15} />
+              </Link>
+            </div>
+            <div className="pkg-grid">
+              {weddingPackages.map((item) => (
+                <PackageCard key={item.id || item.slug} itinerary={item} />
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* 8. MEETINGS & INCENTIVE */}
@@ -462,7 +515,7 @@ export default function HomePage() {
               We partner with leadership teams and human-resource leaders to deliver high-trust corporate meetings, incentive journeys, employee reward travel, and team experiences across India and abroad.
             </p>
             <div className="home-mice__actions">
-              <Link to="/meetings-incentive" className="btn btn--primary">
+              <Link to="/meetings-incentive/" className="btn btn--primary">
                 Corporate Programmes <ArrowRight size={16} />
               </Link>
               <button
@@ -509,6 +562,52 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 9B. SPECIAL PACKAGES / CURATED COLLECTIONS */}
+      <section className="section section--navy home-special">
+        <div className="container">
+          <Reveal className="home-outbound__top">
+            <div>
+              <span className="eyebrow">Special Packages · Curated By Lifestyle</span>
+              <h2 className="section-title">Holidays designed around who you travel with.</h2>
+            </div>
+            <Link to="/special-packages/" className="editorial-link">
+              Explore All 16 Special Packages <ArrowUpRight size={15} />
+            </Link>
+          </Reveal>
+
+          <div className="home-special-grid">
+            {SPECIAL_PACKAGES.slice(0, 6).map((col) => (
+              <Link
+                key={col.id}
+                to={`/special-packages/?collection=${col.slug}`}
+                className="home-special-tile"
+              >
+                <div className="home-special-tile__media media-frame">
+                  <SafeImage src={col.image} alt={col.alt} />
+                </div>
+                <div className="home-special-tile__info">
+                  <span>{col.idealDuration} · {col.pace}</span>
+                  <h3>{col.title}</h3>
+                  <p>{col.tagline}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="home-special-all-pills">
+            {SPECIAL_PACKAGES.map((col) => (
+              <Link
+                key={col.id}
+                to={`/special-packages/?collection=${col.slug}`}
+                className="home-special-chip"
+              >
+                {col.title}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 10. WHY CHOOSE MANTRA EXPERIENCES */}
       <section className="section section--ivory home-why">
         <div className="container">
@@ -537,7 +636,7 @@ export default function HomePage() {
               <span className="eyebrow">Our Approach</span>
               <h2 className="section-title">How every itinerary takes shape.</h2>
             </div>
-            <Link to="/contact" className="editorial-link">
+            <Link to="/contact/" className="editorial-link">
               Meet Our Travel Desk <ArrowUpRight size={15} />
             </Link>
           </Reveal>

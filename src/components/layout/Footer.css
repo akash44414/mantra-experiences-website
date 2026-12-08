@@ -99,6 +99,28 @@
   padding-left: 4px;
 }
 
+.footer-col ul a.footer-admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  padding: 0.38rem 0.78rem;
+  border: 1px solid rgba(242, 139, 24, 0.65);
+  background: rgba(242, 139, 24, 0.12);
+  color: #ffc57a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footer-col ul a.footer-admin-pill:hover {
+  padding-left: 0.78rem;
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  color: var(--color-white);
+}
+
 .footer-contact-list {
   display: flex;
   flex-direction: column;

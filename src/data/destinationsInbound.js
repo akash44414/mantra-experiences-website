@@ -9,7 +9,8 @@ export const INBOUND_COUNTRIES = [
     bestTime: 'October – April (North/Central) | Year-round across regions',
     idealDuration: '7 – 16 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/The_Taj_Mahal_in_the_morning%2C_Agra%2C_Uttar_Pradesh%2C_India.jpg/1920px-The_Taj_Mahal_in_the_morning%2C_Agra%2C_Uttar_Pradesh%2C_India.jpg',
+      '/images/inbound-india.webp',
+    cardImage: '/images/inbound-india-card.webp',
     heroAlt: 'White marble Taj Mahal glowing in gentle morning sunlight in Agra, India',
     editorialIntro:
       'For international visitors discovering India for the first time — or returning to explore deeper corners — Mantra Experiences delivers seamless ground handling, vetted heritage hotels, multilingual guides, private chauffeured transport, and curated cultural encounters.',
@@ -40,11 +41,11 @@ export const INBOUND_COUNTRIES = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hawa_Mahal_east_facade_%2814-07-2022%29.jpg/1920px-Hawa_Mahal_east_facade_%2814-07-2022%29.jpg',
+        src: '/images/inbound-india-gallery-1.webp',
         alt: 'Ornate pink sandstone latticework of Hawa Mahal in Jaipur, India',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Varanasi_Munshi_Ghat3.jpg/1920px-Varanasi_Munshi_Ghat3.jpg',
+        src: '/images/inbound-india-gallery-2.webp',
         alt: 'Sandstone riverfront architecture along the ghats of Varanasi',
       },
     ],
@@ -60,7 +61,8 @@ export const INBOUND_COUNTRIES = [
     bestTime: 'March – May & October – December',
     idealDuration: '5 – 9 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Boudhanath_stupa%2C_Kathmandu_01.jpg/1920px-Boudhanath_stupa%2C_Kathmandu_01.jpg',
+      '/images/inbound-nepal.webp',
+    cardImage: '/images/inbound-nepal-card.webp',
     heroAlt: 'Great white dome and prayer flags of Boudhanath Stupa in Kathmandu, Nepal',
     editorialIntro:
       'Nepal pairs living Himalayan spirituality with breathtaking mountain architecture. From the heritage squares of Kathmandu, Patan, and Bhaktapur to lakeside mornings in Pokhara beneath the Annapurna massif and wildlife safaris in Chitwan, we design calm, immersive itineraries.',
@@ -78,11 +80,11 @@ export const INBOUND_COUNTRIES = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Boudhanath_moonlight_2015-09-29.jpg/1920px-Boudhanath_moonlight_2015-09-29.jpg',
+        src: '/images/inbound-nepal-gallery-1.webp',
         alt: 'Boudhanath Stupa illuminated beneath twilight skies in Nepal',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Boudha_Stupa_2018_04.jpg/1920px-Boudha_Stupa_2018_04.jpg',
+        src: '/images/inbound-nepal-gallery-2.webp',
         alt: 'Colorful prayer flags fluttering above Boudhanath Stupa courtyard',
       },
     ],
@@ -98,7 +100,8 @@ export const INBOUND_COUNTRIES = [
     bestTime: 'December – April (West/South) | May – Sept (East/Cultural)',
     idealDuration: '6 – 10 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Nine_arch_bridge%2C_ella.jpg/1920px-Nine_arch_bridge%2C_ella.jpg',
+      '/images/inbound-sri-lanka.webp',
+    cardImage: '/images/inbound-sri-lanka-card.webp',
     heroAlt: 'Stone viaduct of the Nine Arch Bridge nestled among lush tea hills in Ella, Sri Lanka',
     editorialIntro:
       'Compact yet astonishingly varied, Sri Lanka moves effortlessly from the ancient Sigiriya Rock Fortress and Kandy’s sacred temple to colonial tea bungalows in Nuwara Eliya, scenic hill-country trains through Ella, and boutique coastal villas in Galle.',
@@ -116,11 +119,11 @@ export const INBOUND_COUNTRIES = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Nine_arch_bridge%2C_Ella%2C_Sri_lanka.jpg/1920px-Nine_arch_bridge%2C_Ella%2C_Sri_lanka.jpg',
+        src: '/images/inbound-sri-lanka-gallery-1.webp',
         alt: 'Highland forest surrounding Nine Arch Bridge near Ella, Sri Lanka',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Nine-Arch_Bridge_in_Sri_Lanka.jpg/1920px-Nine-Arch_Bridge_in_Sri_Lanka.jpg',
+        src: '/images/inbound-sri-lanka-gallery-2.webp',
         alt: 'Misty hill country railway vista in central Sri Lanka',
       },
     ],
@@ -136,7 +139,8 @@ export const INBOUND_COUNTRIES = [
     bestTime: 'March – May & September – November',
     idealDuration: '5 – 8 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Bhutan-Paro-136-Taktshang-Tigernest-gje.jpg/1920px-Bhutan-Paro-136-Taktshang-Tigernest-gje.jpg',
+      '/images/inbound-bhutan.webp',
+    cardImage: '/images/inbound-bhutan-card.webp',
     heroAlt: 'Paro Taktsang Tiger Nest Monastery perched on a dramatic granite cliff in Bhutan',
     editorialIntro:
       'Guided by Gross National Happiness and mindful tourism, Bhutan offers rare serenity. Traverse prayer-flagged Dochula Pass between Thimphu and Punakha’s riverside dzong, stay in architectural valley lodges in Gangtey, and hike to Paro’s iconic Taktsang Monastery.',
@@ -154,44 +158,15 @@ export const INBOUND_COUNTRIES = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Taktsang_Monastery%2C_Bhutan_01.jpg/1920px-Taktsang_Monastery%2C_Bhutan_01.jpg',
+        src: '/images/inbound-bhutan-gallery-1.webp',
         alt: 'Close view of Tiger Nest Monastery clinging to sheer pine cliffs in Paro',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Paro_Taktsang_trail_01.jpg/1920px-Paro_Taktsang_trail_01.jpg',
+        src: '/images/inbound-bhutan-gallery-2.webp',
         alt: 'Pine-shaded mountain footpath ascending toward Taktsang Monastery',
       },
     ],
     relatedSlugs: ['nepal', 'india', 'sri-lanka'],
-  },
-  {
-    slug: 'maldives',
-    category: 'inbound',
-    journeyType: 'Inbound',
-    name: 'Maldives',
-    region: 'Indian Ocean',
-    tagline: 'Private coral atolls, overwater sanctuaries, and seamless multi-country island extensions.',
-    bestTime: 'November – April',
-    idealDuration: '4 – 7 Days',
-    heroImage:
-      'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1600&q=80',
-    heroAlt: 'Overwater villas linked by wooden boardwalks over a turquoise Maldives lagoon',
-    editorialIntro:
-      'As an inbound Indian Ocean sanctuary — often paired effortlessly with Sri Lanka or Southern India — the Maldives offers restorative seclusion. We coordinate seaplane or speedboat transfers, reef-side villas, private sandbank dining, and marine excursions.',
-    highlights: [
-      'Carefully matched luxury island resorts across North Malé, Baa, and Noonu Atolls',
-      'Overwater pool villas and beachfront family residences',
-      'Private sunset dhoni cruises, reef snorkelling, and diving with marine biologists',
-      'Seamless air connections from India and Sri Lanka',
-    ],
-    experiences: [
-      {
-        title: 'India or Sri Lanka + Maldives Pairing',
-        detail: 'Conclude a cultural subcontinent tour with four to six serene nights on a private coral island.',
-      },
-    ],
-    gallery: [],
-    relatedSlugs: ['sri-lanka', 'india', 'bhutan'],
   },
 ];
 
@@ -208,7 +183,8 @@ export const INDIA_INBOUND_SUBDESTINATIONS = [
     bestTime: 'October – March',
     idealDuration: '5 – 7 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hawa_Mahal_east_facade_%2814-07-2022%29.jpg/1920px-Hawa_Mahal_east_facade_%2814-07-2022%29.jpg',
+      '/images/inbound-india-gallery-1.webp',
+    cardImage: '/images/inbound-india-gallery-1-card.webp',
     heroAlt: 'Ornate pink sandstone facade of Hawa Mahal in Jaipur on the Golden Triangle route',
     editorialIntro:
       'The classic introduction to Northern India links imperial Delhi, Agra’s Mughal masterpieces, and Jaipur’s Rajput forts. With Mantra Experiences, private historians, curated boutique hotels, and thoughtfully timed monument visits elevate every mile.',
@@ -226,11 +202,11 @@ export const INDIA_INBOUND_SUBDESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Agra_03-2016_06_Taj_Mahal_complex.jpg/1920px-Agra_03-2016_06_Taj_Mahal_complex.jpg',
+        src: '/images/inbound-india-golden-triangle-gallery-1.webp',
         alt: 'Reflected gardens and marble facade of the Taj Mahal complex in Agra',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/1920px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg',
+        src: '/images/inbound-india-golden-triangle-gallery-2.webp',
         alt: 'Detailed jharokha windows of Hawa Mahal in Jaipur',
       },
     ],
@@ -248,7 +224,8 @@ export const INDIA_INBOUND_SUBDESTINATIONS = [
     bestTime: 'October – March',
     idealDuration: '7 – 12 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Rajasthan-Lakes%26Palaces_39.jpg/1920px-Rajasthan-Lakes%26Palaces_39.jpg',
+      '/images/inbound-india-rajasthan.webp',
+    cardImage: '/images/inbound-india-rajasthan-card.webp',
     heroAlt: 'Royal sandstone palace architecture beside tranquil lakes in Rajasthan',
     editorialIntro:
       'Designed specifically for inbound international travellers, our Rajasthan circuits weave Jaipur, Jodhpur, Udaipur, and rural heritage castles together with unhurried pacing, vetted palace hotels, and authentic local hosting.',
@@ -266,7 +243,7 @@ export const INDIA_INBOUND_SUBDESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Rajasthan-Lakes%26Palaces_25.jpg/1920px-Rajasthan-Lakes%26Palaces_25.jpg',
+        src: '/images/inbound-india-rajasthan-gallery-1.webp',
         alt: 'Lakefront palace arches reflecting on evening water in Udaipur',
       },
     ],
@@ -284,7 +261,8 @@ export const INDIA_INBOUND_SUBDESTINATIONS = [
     bestTime: 'September – March',
     idealDuration: '6 – 9 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Houseboat_on_the_Kerala_backwaters_%286275185088%29.jpg/1920px-Houseboat_on_the_Kerala_backwaters_%286275185088%29.jpg',
+      '/images/domestic-kerala-gallery-1.webp',
+    cardImage: '/images/domestic-kerala-gallery-1-card.webp',
     heroAlt: 'Traditional wooden houseboat navigating calm coconut-lined Kerala backwaters',
     editorialIntro:
       'For international visitors seeking tropical warmth, culinary depth, and restorative nature, Kerala offers a gentle contrast to North India’s monumental cities.',
@@ -314,7 +292,8 @@ export const INDIA_INBOUND_SUBDESTINATIONS = [
     bestTime: 'November – March',
     idealDuration: '4 – 6 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Sunset%40goa.jpg/1920px-Sunset%40goa.jpg',
+      '/images/domestic-goa-gallery-1.webp',
+    cardImage: '/images/domestic-goa-gallery-1-card.webp',
     heroAlt: 'Golden sunset sky reflected over tranquil Goa shoreline',
     editorialIntro:
       'Ideal as a restorative finale to a North or South India journey, Goa pairs Latin-quarter heritage in Panjim and Old Goa with unhurried five-star coastal resorts.',
@@ -344,7 +323,8 @@ export const INDIA_INBOUND_SUBDESTINATIONS = [
     bestTime: 'March – October',
     idealDuration: '5 – 7 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Dal_Lake%27s_sunset_tour_on_a_shikara_-_Srinagar_%289967062476%29.jpg/1920px-Dal_Lake%27s_sunset_tour_on_a_shikara_-_Srinagar_%289967062476%29.jpg',
+      '/images/domestic-kashmir-gallery-1.webp',
+    cardImage: '/images/domestic-kashmir-gallery-1-card.webp',
     heroAlt: 'Sunset shikara gliding past misty mountains on Dal Lake in Srinagar',
     editorialIntro:
       'Kashmir captivates inbound travellers with its wooden houseboats, Mughal terraced gardens, artisan traditions, and alpine air in Gulmarg and Pahalgam.',
@@ -374,7 +354,8 @@ export const INDIA_INBOUND_SUBDESTINATIONS = [
     bestTime: 'October – March',
     idealDuration: '2 – 4 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Varanasi_Munshi_Ghat3.jpg/1920px-Varanasi_Munshi_Ghat3.jpg',
+      '/images/inbound-india-gallery-2.webp',
+    cardImage: '/images/inbound-india-gallery-2-card.webp',
     heroAlt: 'Historic sandstone palaces rising above Munshi Ghat on the Ganges in Varanasi',
     editorialIntro:
       'One of the world’s oldest continuously inhabited cities, Varanasi offers a profoundly moving cultural encounter. We arrange private sunrise rowboats on the Ganges, guided walks through old silk-weaving quarters, and excursions to Buddhist Sarnath.',
@@ -392,7 +373,7 @@ export const INDIA_INBOUND_SUBDESTINATIONS = [
     ],
     gallery: [
       {
-        src: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Scindia_Ghat_in_morning%2C_Varanasi%2C_Uttar_Pradesh%2C_India_%282012%29.jpg',
+        src: '/images/inbound-india-varanasi-gallery-1.webp',
         alt: 'Early morning sunlight over Scindia Ghat and traditional boats in Varanasi',
       },
     ],
@@ -410,7 +391,8 @@ export const INDIA_INBOUND_SUBDESTINATIONS = [
     bestTime: 'March – June & September – November',
     idealDuration: '6 – 12 Days',
     heroImage:
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/NH505_Spiti_Kaza_Losar_Jun18_D72_7800.jpg/1920px-NH505_Spiti_Kaza_Losar_Jun18_D72_7800.jpg',
+      '/images/domestic-himachal-pradesh-gallery-1.webp',
+    cardImage: '/images/domestic-himachal-pradesh-gallery-1-card.webp',
     heroAlt: 'High Himalayan mountain pass road winding above an alpine river valley in India',
     editorialIntro:
       'Spanning Uttarakhand’s spiritual foothills, Himachal’s cedar ridges, Ladakh’s monasteries, and the Eastern Himalayas of Sikkim and Darjeeling, India’s northern frontier rewards curious international travellers with unforgettable mountain journeys.',

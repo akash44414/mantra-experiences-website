@@ -1,0 +1,18 @@
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Consolidated Maldives page: permanently redirect removed inbound URL to outbound Maldives
+  RewriteRule ^destinations/inbound/maldives/?$ /destinations/outbound/maldives/ [R=301,L,NC]
+
+  # Allow cPanel PHP API endpoints to execute directly
+  RewriteRule ^api/ - [L,NC]
+
+  # Serve prerendered index.html for existing files and directories
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

@@ -39,7 +39,7 @@ export default function CtaBanner({
           >
             <MessageCircle size={16} /> WhatsApp Desk
           </a>
-          <Link to="/contact" className="editorial-link cta-banner__contact">
+          <Link to="/contact/" className="editorial-link cta-banner__contact">
             Or visit our Contact Page
           </Link>
         </div>
