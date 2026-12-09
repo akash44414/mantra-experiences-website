@@ -8,6 +8,7 @@ import DestinationCard from '../components/common/DestinationCard';
 import CtaBanner from '../components/common/CtaBanner';
 import PackageCard from '../components/itineraries/PackageCard';
 import { fetchPublicItineraries } from '../services/itinerariesApi';
+import { resolveDayImagesForItinerary } from '../utils/dayImageMatcher';
 import './ItineraryPages.css';
 import {
   getDestinationByCategoryAndSlug,
@@ -375,15 +376,29 @@ export default function DestinationDetailPage() {
               </div>
             </Reveal>
             <div className="dest-itinerary-list">
-              {destination.sampleItinerary.map((item) => (
-                <div key={item.day} className="dest-itinerary-row">
-                  <span className="dest-itinerary-day">Day {String(item.day).padStart(2, '0')}</span>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.summary}</p>
+              {(() => {
+                const sampleImages = resolveDayImagesForItinerary(destination.sampleItinerary, {
+                  destinationName: destination.name,
+                  destinationSlug: destination.slug,
+                  category: destination.category,
+                  coverImage: destination.heroImage,
+                });
+                return destination.sampleItinerary.map((item, idx) => (
+                  <div key={item.day} className="dest-itinerary-row">
+                    <span className="dest-itinerary-day">Day {String(item.day).padStart(2, '0')}</span>
+                    <div className="dest-itinerary-media media-frame">
+                      <SafeImage
+                        src={item.image || sampleImages[idx] || destination.heroImage}
+                        alt={`Day ${item.day}: ${item.title} — ${destination.name}`}
+                      />
+                    </div>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.summary}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ));
+              })()}
             </div>
           </div>
         </section>

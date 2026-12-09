@@ -1,5 +1,6 @@
 import { getAllDestinations } from '../data/destinationsIndex';
 import { SPECIAL_PACKAGES, detectSpecialCategoriesFromFields } from '../data/specialPackagesData';
+import { resolveDayImagesForItinerary } from './dayImageMatcher';
 
 const EMOJI_RE = /[\u{1F100}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu;
 const CURRENCY_RE = /(?:₹|INR|Rs\.?|\$|€)\s*[\d,]+(?:\s*[–-]\s*(?:₹|INR|Rs\.?|\$|€)?\s*[\d,]+)?/i;
@@ -1191,24 +1192,38 @@ export function parseRawItineraryText(rawText) {
       cleanedRawText
     ) || /wedding/i.test(theme);
 
+  const resolvedCategory = isWeddingPackage
+    ? 'weddings'
+    : catalogMatch?.category || (theme.toLowerCase().includes('incentive') ? 'mice' : 'domestic');
+  const resolvedCover = catalogMatch?.heroImage || '/images/domestic-kashmir.webp';
+  const dayImages = resolveDayImagesForItinerary(days, {
+    destinationName,
+    destinationSlug: catalogMatch?.slug || slugifyText(destinationName),
+    category: resolvedCategory,
+    theme,
+    coverImage: resolvedCover,
+  });
+  const enrichedDays = days.map((d, idx) => ({
+    ...d,
+    image: d.image || dayImages[idx] || resolvedCover,
+  }));
+
   return {
     title: suggestedTitle,
     slug: slugifyText(`${destinationName}-${nights || daysCount}-nights-${theme}`),
     destinationName,
     destinationSlug: catalogMatch?.slug || slugifyText(destinationName),
-    category: isWeddingPackage
-      ? 'weddings'
-      : catalogMatch?.category || (theme.toLowerCase().includes('incentive') ? 'mice' : 'domestic'),
+    category: resolvedCategory,
     theme,
     specialCategories: detectedSpecialCategories,
     nights,
-    daysCount: Math.max(1, daysCount || days.length || 1),
+    daysCount: Math.max(1, daysCount || enrichedDays.length || 1),
     travelDates,
     guestsSummary,
     roomsSummary: kv['number of rooms'] || '',
     mealPlan: kv['meal plan'] || buckets.inferredMealPlan || '',
     hotelCategory: kv['hotel category'] || hotels.find((h) => h.category)?.category || '',
-    coverImage: catalogMatch?.heroImage || '/images/domestic-kashmir.webp',
+    coverImage: resolvedCover,
     visibility: guestsSummary && (travelDates || singleCost || pricingTiers.length > 0) ? 'private' : 'public',
     priceMode,
     priceDisplay,
@@ -1216,7 +1231,7 @@ export function parseRawItineraryText(rawText) {
     pricingTiers,
     supplements,
     hotels,
-    days,
+    days: enrichedDays,
     inclusions,
     exclusions: cleanExclusions,
     flights: buckets.flights,

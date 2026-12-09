@@ -17,10 +17,12 @@ import {
   UploadCloud,
 } from 'lucide-react';
 import PageMeta from '../components/common/PageMeta';
+import SafeImage from '../components/common/SafeImage';
 import { getAllDestinations } from '../data/destinationsIndex';
 import { RAW_SAMPLE_TEMPLATES } from '../data/sampleItineraries';
 import { SPECIAL_PACKAGES, detectSpecialCategoriesFromFields } from '../data/specialPackagesData';
 import { parseRawItineraryText, slugifyText } from '../utils/itineraryParser';
+import { findDestinationRecord, getDestinationImagePool, resolveDayImagesForItinerary } from '../utils/dayImageMatcher';
 import {
   adminLogin,
   adminLogout,
@@ -564,7 +566,23 @@ export default function AdminPage() {
                   <input
                     type="text"
                     value={editing.destinationName}
-                    onChange={(e) => setEditing({ ...editing, destinationName: e.target.value })}
+                    onChange={(e) => {
+                      const nextName = e.target.value;
+                      const match = findDestinationRecord({
+                        destinationName: nextName,
+                        destinationSlug: editing.destinationSlug,
+                        title: editing.title,
+                      });
+                      const shouldSwapCover =
+                        !editing.coverImage ||
+                        editing.coverImage === EMPTY_ITINERARY.coverImage;
+                      setEditing({
+                        ...editing,
+                        destinationName: nextName,
+                        ...(match && !editing.destinationSlug ? { destinationSlug: match.slug } : {}),
+                        ...(match && shouldSwapCover ? { coverImage: match.heroImage } : {}),
+                      });
+                    }}
                     placeholder="e.g., Kerala, South Korea, Pattaya"
                   />
                 </div>
@@ -597,7 +615,18 @@ export default function AdminPage() {
                   <label>Link to Destination Guide (Optional)</label>
                   <select
                     value={editing.destinationSlug}
-                    onChange={(e) => setEditing({ ...editing, destinationSlug: e.target.value })}
+                    onChange={(e) => {
+                      const nextSlug = e.target.value;
+                      const picked = allDestinations.find((d) => d.slug === nextSlug);
+                      const shouldSwapCover =
+                        !editing.coverImage ||
+                        editing.coverImage === EMPTY_ITINERARY.coverImage;
+                      setEditing({
+                        ...editing,
+                        destinationSlug: nextSlug,
+                        ...(picked && shouldSwapCover ? { coverImage: picked.heroImage } : {}),
+                      });
+                    }}
                   >
                     <option value="">-- Optional destination page --</option>
                     {allDestinations.map((d) => (
@@ -1094,6 +1123,59 @@ export default function AdminPage() {
                             setEditing({ ...editing, days: next });
                           }}
                         />
+                        {(() => {
+                          const pool = getDestinationImagePool(editing);
+                          const autoImages = resolveDayImagesForItinerary(editing.days || [], editing);
+                          const effectiveImg = autoImages[idx] || editing.coverImage;
+                          const selectVal =
+                            day.image && autoImages[idx] === day.image && pool.includes(day.image)
+                              ? day.image
+                              : '';
+                          return (
+                            <div
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '0.65rem',
+                                marginTop: '0.45rem',
+                                flexWrap: 'wrap',
+                              }}
+                            >
+                              <div
+                                style={{
+                                  width: '62px',
+                                  height: '42px',
+                                  overflow: 'hidden',
+                                  border: '1px solid var(--color-border)',
+                                  flexShrink: 0,
+                                }}
+                              >
+                                <SafeImage
+                                  src={effectiveImg}
+                                  alt={`Day ${day.dayNumber} preview`}
+                                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                />
+                              </div>
+                              <select
+                                value={selectVal}
+                                aria-label={`Select photo for Day ${day.dayNumber}`}
+                                style={{ flex: '1 1 200px', fontSize: '0.82rem' }}
+                                onChange={(e) => {
+                                  const next = [...editing.days];
+                                  next[idx] = { ...next[idx], image: e.target.value };
+                                  setEditing({ ...editing, days: next });
+                                }}
+                              >
+                                <option value="">Auto-match day photo (recommended)</option>
+                                {pool.map((imgPath) => (
+                                  <option key={imgPath} value={imgPath}>
+                                    {imgPath.replace('/images/', '').replace(/\.(webp|jpg|jpeg|png)$/i, '')}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          );
+                        })()}
                       </div>
                     ))}
                     <button

@@ -20,6 +20,7 @@ import SafeImage from '../components/common/SafeImage';
 import Reveal from '../components/common/Reveal';
 import CtaBanner from '../components/common/CtaBanner';
 import { fetchItineraryBySlug } from '../services/itinerariesApi';
+import { resolveCoverImage, resolveDayImagesForItinerary } from '../utils/dayImageMatcher';
 import { COMPANY } from '../data/company';
 import { useEnquiry } from '../context/EnquiryContext';
 import './DestinationDetailPage.css';
@@ -222,7 +223,7 @@ export default function ItineraryDetailPage({ isQuote = false }) {
           <div className="itin-hero__showcase">
             <div className="itin-hero__frame media-frame">
               <SafeImage
-                src={item.coverImage || '/images/domestic-kashmir.webp'}
+                src={resolveCoverImage(item)}
                 alt={item.destinationName}
                 eager
               />
@@ -363,70 +364,89 @@ export default function ItineraryDetailPage({ isQuote = false }) {
 
             <div className="itin-brochure-grid">
               <div className="itin-timeline">
-                {item.days.map((day) => {
-                  const isOpen = !!openDays[day.dayNumber];
-                  const mealText = formatMealsBadge(day.meals);
-                  return (
-                    <article key={day.dayNumber} className="itin-day-card">
-                      <button
-                        type="button"
-                        className="itin-day-card__trigger"
-                        aria-expanded={isOpen}
-                        onClick={() =>
-                          setOpenDays((prev) => ({
-                            ...prev,
-                            [day.dayNumber]: !prev[day.dayNumber],
-                          }))
-                        }
-                      >
-                        <span className="itin-day-card__num">
-                          Day {String(day.dayNumber).padStart(2, '0')}
-                        </span>
-                        <div className="itin-day-card__head">
-                          <h3>{day.title}</h3>
-                          {(day.dateLabel || day.weekday || mealText) && (
-                            <div className="itin-day-card__sub">
-                              {(day.dateLabel || day.weekday) && (
-                                <span>
-                                  {[day.dateLabel, day.weekday].filter(Boolean).join(' · ')}
-                                </span>
-                              )}
-                              {mealText && (
-                                <span className="itin-meals-badge">
-                                  <Utensils size={12} /> {mealText}
-                                </span>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                        <ChevronDown
-                          size={18}
-                          style={{
-                            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                            transition: 'transform 0.2s ease',
-                          }}
-                        />
-                      </button>
+                {(() => {
+                  const resolvedDayImages = resolveDayImagesForItinerary(item.days, item);
+                  return item.days.map((day, dIdx) => {
+                    const isOpen = !!openDays[day.dayNumber];
+                    const mealText = formatMealsBadge(day.meals);
+                    const dayImg = resolvedDayImages[dIdx];
+                    return (
+                      <article key={day.dayNumber} className="itin-day-card">
+                        <button
+                          type="button"
+                          className="itin-day-card__trigger"
+                          aria-expanded={isOpen}
+                          onClick={() =>
+                            setOpenDays((prev) => ({
+                              ...prev,
+                              [day.dayNumber]: !prev[day.dayNumber],
+                            }))
+                          }
+                        >
+                          <span className="itin-day-card__num">
+                            Day {String(day.dayNumber).padStart(2, '0')}
+                          </span>
+                          <div className="itin-day-card__head">
+                            <h3>{day.title}</h3>
+                            {(day.dateLabel || day.weekday || mealText) && (
+                              <div className="itin-day-card__sub">
+                                {(day.dateLabel || day.weekday) && (
+                                  <span>
+                                    {[day.dateLabel, day.weekday].filter(Boolean).join(' · ')}
+                                  </span>
+                                )}
+                                {mealText && (
+                                  <span className="itin-meals-badge">
+                                    <Utensils size={12} /> {mealText}
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                          <ChevronDown
+                            size={18}
+                            style={{
+                              transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                              transition: 'transform 0.2s ease',
+                            }}
+                          />
+                        </button>
 
-                      {isOpen && (
-                        <div className="itin-day-card__body">
-                          {day.slots?.length > 0 ? (
-                            <div className="itin-slots-list">
-                              {day.slots.map((slot, sIdx) => (
-                                <div key={sIdx} className="itin-slot-row">
-                                  <strong>{slot.time || 'Schedule'}</strong>
-                                  <span>{slot.activity}</span>
-                                </div>
-                              ))}
+                        {isOpen && (
+                          <div className="itin-day-card__body">
+                            <div className="itin-day-layout">
+                              {dayImg && (
+                                <figure className="itin-day-media media-frame">
+                                  <SafeImage
+                                    src={dayImg}
+                                    alt={`Day ${day.dayNumber}: ${day.title} — ${item.destinationName}`}
+                                  />
+                                  <figcaption className="itin-day-media__cap">
+                                    Day {String(day.dayNumber).padStart(2, '0')}
+                                  </figcaption>
+                                </figure>
+                              )}
+                              <div className="itin-day-copy">
+                                {day.slots?.length > 0 ? (
+                                  <div className="itin-slots-list">
+                                    {day.slots.map((slot, sIdx) => (
+                                      <div key={sIdx} className="itin-slot-row">
+                                        <strong>{slot.time || 'Schedule'}</strong>
+                                        <span>{slot.activity}</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  <p>{day.summary}</p>
+                                )}
+                              </div>
                             </div>
-                          ) : (
-                            <p>{day.summary}</p>
-                          )}
-                        </div>
-                      )}
-                    </article>
-                  );
-                })}
+                          </div>
+                        )}
+                      </article>
+                    );
+                  });
+                })()}
               </div>
 
               <aside className="itin-sidebar">

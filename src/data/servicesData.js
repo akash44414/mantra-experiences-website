@@ -122,24 +122,32 @@ export const WEDDING_TIMELINE_STEPS = [
   {
     phase: 'Phase I · Arrivals & Airport Desk',
     title: 'Flight Manifest & Welcome Meet',
+    image: '/images/wedding-airport-welcome.jpg',
+    alt: 'VIP airport arrivals desk and palace welcome meet for destination wedding guests',
     detail:
       'Live tracking of multi-city domestic & NRI flight/rail arrivals with placard hospitality teams and express check-in readiness.',
   },
   {
     phase: 'Phase II · Rooming & Wing Allocation',
     title: 'Bride, Groom & Senior-Care Mapping',
+    image: '/images/wedding-palace.webp',
+    alt: 'Royal heritage palace wing allocation for bride, groom, and family guests',
     detail:
       'Clean separation of Bride-side, Groom-side, VIP suites, and ground-floor/lift rooms for elderly guests across main & overflow hotels.',
   },
   {
     phase: 'Phase III · Mehendi, Sangeet & Baraat',
     title: 'Shuttle Fleet & Ceremony Punctuality',
+    image: '/images/wedding-sangeet.jpg',
+    alt: 'Grand evening sangeet and festive palace courtyard ceremony celebration',
     detail:
       'Scheduled SUVs, Urbanias, and luxury coaches running between partner resorts and event venues so zero guests are ever left waiting.',
   },
   {
     phase: 'Phase IV · Checkout & Honeymoon',
     title: 'Departure Waves & Couple Extensions',
+    image: '/images/wedding-beach.webp',
+    alt: 'Serene sunset coastline for post-wedding honeymoon extensions',
     detail:
       'Coordinated group airport drops followed by private honeymoon packages or custom family extension holidays.',
   },

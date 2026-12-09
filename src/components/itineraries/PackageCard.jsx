@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Calendar, Clock, Utensils, Building2 } from 'lucide-react';
 import SafeImage from '../common/SafeImage';
 import { useEnquiry } from '../../context/EnquiryContext';
+import { resolveCoverImage } from '../../utils/dayImageMatcher';
 
 const CATEGORY_LABELS = {
   domestic: 'Domestic India',
@@ -43,7 +44,7 @@ export default function PackageCard({ itinerary, isAdminPreview = false }) {
     <article className="pkg-card">
       <Link to={detailUrl} className="pkg-card__media media-frame">
         <SafeImage
-          src={itinerary.coverImage || '/images/domestic-kashmir.webp'}
+          src={resolveCoverImage(itinerary)}
           alt={`${itinerary.destinationName} travel itinerary`}
         />
         <span className={`pkg-card__cat pkg-card__cat--${itinerary.category}`}>

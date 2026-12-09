@@ -397,9 +397,16 @@ export default function DestinationWeddingsPage() {
           <div className="wedding-timeline-grid">
             {WEDDING_TIMELINE_STEPS.map((step) => (
               <div key={step.phase} className="wedding-timeline-card">
-                <span className="eyebrow">{step.phase}</span>
-                <h3>{step.title}</h3>
-                <p>{step.detail}</p>
+                {step.image && (
+                  <div className="wedding-timeline-card__media media-frame">
+                    <SafeImage src={step.image} alt={step.alt || step.title} />
+                  </div>
+                )}
+                <div className="wedding-timeline-card__body">
+                  <span className="eyebrow">{step.phase}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.detail}</p>
+                </div>
               </div>
             ))}
           </div>

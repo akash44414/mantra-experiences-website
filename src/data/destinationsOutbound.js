@@ -311,6 +311,22 @@ export const OUTBOUND_DESTINATIONS = [
         src: '/images/outbound-dubai-gallery-1.webp',
         alt: 'Warm golden sunset casting reflections across Dubai skyline towers',
       },
+      {
+        src: '/images/dubai-desert-safari.jpg',
+        alt: 'Sunset luxury desert safari dunes and Bedouin dinner camp in Dubai Desert Conservation Reserve',
+      },
+      {
+        src: '/images/dubai-marina-yacht.jpg',
+        alt: 'Luxury twilight yacht cruise gliding through illuminated Dubai Marina skyscrapers',
+      },
+      {
+        src: '/images/dubai-palm-atlantis.jpg',
+        alt: 'Palm Jumeirah crescent beach and luxury coastal resort overlooking the Arabian Gulf',
+      },
+      {
+        src: '/images/dubai-old-souk-frame.jpg',
+        alt: 'Traditional wooden abra crossing Dubai Creek past Al Fahidi heritage wind towers',
+      },
     ],
     relatedSlugs: ['singapore', 'maldives', 'mauritius'],
   },
