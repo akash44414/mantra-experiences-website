@@ -923,7 +923,24 @@
   .home-domestic__layout,
   .home-weddings__grid,
   .home-mice__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-domestic__layout > *,
+  .home-domestic__cards,
+  .home-domestic__cards > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-admin-pill {
+    min-height: 40px;
+  }
+
+  .home-special-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
   }
 
   .practice-row {
@@ -947,7 +964,7 @@
   .home-mice__items,
   .home-weddings__list,
   .inbound-mosaic {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .inbound-mosaic__item--feature {

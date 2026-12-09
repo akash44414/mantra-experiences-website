@@ -17,14 +17,16 @@ export default function PageHero({
 
   return (
     <section className={`page-hero ${compact ? 'page-hero--compact' : ''} page-hero--${align}`}>
-      <motion.div
-        className="page-hero__media"
-        initial={shouldReduceMotion ? false : { scale: 1.06, opacity: 0.85 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <SafeImage src={image} alt={imageAlt} eager />
-      </motion.div>
+      <div className="page-hero__media">
+        <motion.div
+          style={{ width: '100%', height: '100%' }}
+          initial={shouldReduceMotion ? false : { scale: 1.05, opacity: 0.85 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <SafeImage src={image} alt={imageAlt} eager />
+        </motion.div>
+      </div>
       <div className="page-hero__scrim" aria-hidden="true" />
 
       <div className="container page-hero__content">

@@ -217,6 +217,8 @@
 .pkg-card__view {
   display: inline-flex;
   align-items: center;
+  min-height: 38px;
+  padding: 0.25rem 0.35rem;
   gap: 0.25rem;
   font-size: 0.82rem;
   font-weight: 600;
@@ -992,8 +994,9 @@
 .admin-section-pill {
   display: inline-flex;
   align-items: center;
+  min-height: 38px;
   gap: 0.35rem;
-  padding: 0.35rem 0.7rem;
+  padding: 0.42rem 0.78rem;
   font-size: 0.76rem;
   font-weight: 600;
   border: 1px solid var(--color-border-strong);
@@ -1056,7 +1059,16 @@
 
 @media (max-width: 1024px) {
   .itin-brochure-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .itin-brochure-grid > *,
+  .itin-timeline,
+  .itin-day-card,
+  .itin-sidebar,
+  .itin-summary-card {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .itin-sidebar {
@@ -1173,16 +1185,17 @@
   }
 
   .itin-timeline {
-    padding-left: 1.05rem;
+    padding-left: 0.85rem;
     gap: 0.95rem;
+    max-width: 100%;
   }
 
   .itin-timeline::before {
-    left: 0.25rem;
+    left: 0.2rem;
   }
 
   .itin-day-card::before {
-    left: -1rem;
+    left: -0.9rem;
     top: 1.15rem;
     width: 10px;
     height: 10px;

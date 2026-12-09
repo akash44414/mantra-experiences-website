@@ -22,7 +22,7 @@ export default function Reveal({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
+      viewport={{ once: true, amount: 'some', margin: '0px 0px -10px 0px' }}
       transition={{
         duration,
         delay,

@@ -31,6 +31,8 @@
   border: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .wedding-card__media {
@@ -927,7 +929,20 @@
   .offices-grid,
   .logistics-grid,
   .mice-grid-3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wedding-est-pill {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .wedding-card__cta {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
   }
 
   .wedding-est-actions .btn,
