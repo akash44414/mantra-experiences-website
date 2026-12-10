@@ -26,3 +26,5 @@ pnpm-debug.log*
 .idea
 .DS_Store
 Thumbs.db
+# Private database configuration
+/public/api/config.php
