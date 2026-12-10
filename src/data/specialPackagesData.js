@@ -426,8 +426,10 @@ export function detectSpecialCategoriesFromFields(source = {}) {
  */
 export function doesItineraryBelongToCollection(itinerary, collection) {
   if (!itinerary || !collection) return false;
-  if (Array.isArray(itinerary.specialCategories) && itinerary.specialCategories.length > 0) {
-    return itinerary.specialCategories.includes(collection.id);
+  if (Array.isArray(itinerary.specialCategories)) {
+    if (itinerary.specialCategoriesManual || itinerary.specialCategories.length > 0) {
+      return itinerary.specialCategories.includes(collection.id);
+    }
   }
   return detectSpecialCategoriesFromFields(itinerary).includes(collection.id);
 }

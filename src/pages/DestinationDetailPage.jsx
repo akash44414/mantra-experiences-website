@@ -9,6 +9,7 @@ import CtaBanner from '../components/common/CtaBanner';
 import PackageCard from '../components/itineraries/PackageCard';
 import { fetchPublicItineraries } from '../services/itinerariesApi';
 import { resolveDayImagesForItinerary } from '../utils/dayImageMatcher';
+import { subscribeItinerarySync } from '../utils/weddingHelpers';
 import './ItineraryPages.css';
 import {
   getDestinationByCategoryAndSlug,
@@ -79,13 +80,18 @@ export default function DestinationDetailPage() {
   useEffect(() => {
     if (!destination?.slug) return;
     let active = true;
-    fetchPublicItineraries({ destinationSlug: destination.slug })
-      .then(({ items }) => {
-        if (active) setLivePackages(items || []);
-      })
-      .catch(() => {});
+    const loadDestPkgs = () => {
+      fetchPublicItineraries({ destinationSlug: destination.slug })
+        .then(({ items }) => {
+          if (active) setLivePackages(items || []);
+        })
+        .catch(() => {});
+    };
+    loadDestPkgs();
+    const unsubscribe = subscribeItinerarySync(loadDestPkgs);
     return () => {
       active = false;
+      unsubscribe();
     };
   }, [destination?.slug]);
 

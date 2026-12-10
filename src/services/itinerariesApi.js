@@ -1,9 +1,9 @@
 import { getInitialLocalItineraries } from '../data/sampleItineraries';
 import { slugifyText } from '../utils/itineraryParser';
 
-const LOCAL_STORAGE_KEY = 'mantra_itineraries_v3';
+const DEMO_OVERRIDES_KEY = 'mantra_demo_overrides_v1';
+const LEGACY_LOCAL_KEY = 'mantra_itineraries_v3';
 const LOCAL_AUTH_KEY = 'mantra_admin_local_auth';
-export const LOCAL_PREVIEW_ADMIN_PASSWORD = 'MantraAdmin@2026';
 
 let cachedMode = null; // 'php' | 'local'
 
@@ -11,29 +11,96 @@ function isBrowser() {
   return typeof window !== 'undefined';
 }
 
-function readLocalItems() {
-  if (!isBrowser()) return getInitialLocalItineraries();
+function getConfiguredDemoAdminPassword() {
+  const raw = import.meta.env.VITE_DEMO_ADMIN_PASSWORD;
+  return typeof raw === 'string' && raw.trim() ? raw.trim() : '';
+}
+
+export function isDemoLoginEnabled() {
+  return Boolean(getConfiguredDemoAdminPassword());
+}
+
+function emitLocalCatalogSync() {
+  if (!isBrowser()) return;
+  window.dispatchEvent(new Event('mantra:itineraries-changed'));
+}
+
+function readLocalOverrides() {
+  const empty = { upserted: [], deletedKeys: [] };
+  if (!isBrowser()) return empty;
   try {
-    const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (!raw) {
-      const seed = getInitialLocalItineraries();
-      window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(seed));
-      return seed;
-    }
+    const raw = window.localStorage.getItem(DEMO_OVERRIDES_KEY);
+    if (!raw) return empty;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : getInitialLocalItineraries();
+    return {
+      upserted: Array.isArray(parsed?.upserted) ? parsed.upserted : [],
+      deletedKeys: Array.isArray(parsed?.deletedKeys) ? parsed.deletedKeys : [],
+    };
   } catch {
-    return getInitialLocalItineraries();
+    return empty;
   }
 }
 
-function writeLocalItems(items) {
+function writeLocalOverrides(overrides) {
   if (!isBrowser()) return;
   try {
-    window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items));
+    window.localStorage.setItem(DEMO_OVERRIDES_KEY, JSON.stringify(overrides));
+    emitLocalCatalogSync();
   } catch {
-    // Ignore storage quota errors in private mode
+    // Seed data still works in-memory even if browser storage is restricted
   }
+}
+
+/**
+ * Merges browser edits/additions/deletions on top of always-present seed demo data
+ * so every visitor immediately sees public packages & shareable demo quotes without relying solely on localStorage.
+ */
+function readLocalItems() {
+  const seeds = getInitialLocalItineraries();
+  const { upserted, deletedKeys } = readLocalOverrides();
+  const deletedSet = new Set(deletedKeys.map((k) => String(k)));
+
+  const overrideById = new Map();
+  const overrideBySlug = new Map();
+  const customAdditions = [];
+
+  for (const entry of upserted) {
+    if (!entry || typeof entry !== 'object') continue;
+    const idKey = entry.id != null ? String(entry.id) : '';
+    const slugKey = String(entry.slug || '');
+    const matchesSeed = seeds.some(
+      (s) => (idKey && String(s.id) === idKey) || (slugKey && s.slug === slugKey)
+    );
+    if (matchesSeed) {
+      if (idKey) overrideById.set(idKey, entry);
+      if (slugKey) overrideBySlug.set(slugKey, entry);
+    } else {
+      customAdditions.push(entry);
+    }
+  }
+
+  const mergedSeeds = [];
+  for (const seed of seeds) {
+    const idStr = String(seed.id);
+    if (deletedSet.has(idStr) || deletedSet.has(seed.slug)) continue;
+    const edited = overrideById.get(idStr) || overrideBySlug.get(seed.slug);
+    mergedSeeds.push(edited ? { ...seed, ...edited } : seed);
+  }
+
+  return [...customAdditions, ...mergedSeeds];
+}
+
+export function resetDemoData() {
+  if (isBrowser()) {
+    try {
+      window.localStorage.removeItem(DEMO_OVERRIDES_KEY);
+      window.localStorage.removeItem(LEGACY_LOCAL_KEY);
+    } catch {
+      // Ignore storage restrictions
+    }
+    emitLocalCatalogSync();
+  }
+  return getInitialLocalItineraries();
 }
 
 async function fetchJsonSafe(url, options = {}) {
@@ -55,19 +122,35 @@ async function fetchJsonSafe(url, options = {}) {
 }
 
 export async function getBackendStatus() {
-  if (!isBrowser()) return { mode: 'local', authenticated: false };
+  const demoLoginEnabled = isDemoLoginEnabled();
+  if (!isBrowser()) {
+    return { mode: 'local', authenticated: false, demoLoginEnabled };
+  }
   try {
     const { res, data } = await fetchJsonSafe('/api/auth.php', { method: 'GET' });
     if (res.ok && data && typeof data.authenticated === 'boolean') {
       cachedMode = 'php';
-      return { mode: 'php', authenticated: data.authenticated };
+      return { mode: 'php', authenticated: data.authenticated, demoLoginEnabled: true };
     }
   } catch {
-    // Fallback cleanly when Vite dev/preview runs without Apache/PHP
+    // Fallback cleanly when Vite dev/preview or Netlify static demo runs without Apache/PHP
   }
   cachedMode = 'local';
-  const localAuth = window.localStorage.getItem(LOCAL_AUTH_KEY) === '1';
-  return { mode: 'local', authenticated: localAuth };
+  if (!demoLoginEnabled) {
+    try {
+      window.localStorage.removeItem(LOCAL_AUTH_KEY);
+    } catch {
+      // Ignore storage restrictions
+    }
+    return { mode: 'local', authenticated: false, demoLoginEnabled: false };
+  }
+  let localAuth = false;
+  try {
+    localAuth = window.localStorage.getItem(LOCAL_AUTH_KEY) === '1';
+  } catch {
+    localAuth = false;
+  }
+  return { mode: 'local', authenticated: localAuth, demoLoginEnabled: true };
 }
 
 export async function adminLogin(password) {
@@ -78,14 +161,24 @@ export async function adminLogin(password) {
       body: JSON.stringify({ password }),
     });
     if (!res.ok) throw new Error(data?.error || 'Login failed.');
-    return { mode: 'php', authenticated: true };
+    return { mode: 'php', authenticated: true, demoLoginEnabled: true };
   }
 
-  if (password !== LOCAL_PREVIEW_ADMIN_PASSWORD) {
-    throw new Error(`Incorrect password. (Local preview password: ${LOCAL_PREVIEW_ADMIN_PASSWORD})`);
+  const demoPassword = getConfiguredDemoAdminPassword();
+  if (!demoPassword) {
+    throw new Error(
+      'Demo admin login is disabled because VITE_DEMO_ADMIN_PASSWORD is not configured.'
+    );
   }
-  window.localStorage.setItem(LOCAL_AUTH_KEY, '1');
-  return { mode: 'local', authenticated: true };
+  if (password !== demoPassword) {
+    throw new Error('Incorrect admin password.');
+  }
+  try {
+    window.localStorage.setItem(LOCAL_AUTH_KEY, '1');
+  } catch {
+    // Ignore storage restrictions
+  }
+  return { mode: 'local', authenticated: true, demoLoginEnabled: true };
 }
 
 export async function adminLogout() {
@@ -93,7 +186,11 @@ export async function adminLogout() {
   if (mode === 'php') {
     await fetchJsonSafe('/api/auth.php', { method: 'DELETE' }).catch(() => {});
   } else if (isBrowser()) {
-    window.localStorage.removeItem(LOCAL_AUTH_KEY);
+    try {
+      window.localStorage.removeItem(LOCAL_AUTH_KEY);
+    } catch {
+      // Ignore storage restrictions
+    }
   }
 }
 
@@ -110,7 +207,7 @@ export async function fetchPublicItineraries(filters = {}) {
       return { items: data.items, mode: 'php' };
     }
   } catch {
-    // Local preview fallback
+    // Demo fallback when PHP backend is unavailable
   }
 
   cachedMode = 'local';
@@ -150,7 +247,7 @@ export async function fetchItineraryBySlug(slug) {
       return { item: null, mode: 'php' };
     }
   } catch {
-    // Fallback to local
+    // Fallback to demo data
   }
 
   cachedMode = 'local';
@@ -173,31 +270,35 @@ export async function saveItinerary(payload) {
     return { item: data.item, mode: 'php' };
   }
 
-  const items = readLocalItems();
+  const allItems = readLocalItems();
+  const overrides = readLocalOverrides();
   const now = new Date().toISOString();
 
   if (payload.id) {
-    const idx = items.findIndex((i) => i.id === payload.id);
+    const existing = allItems.find((i) => i.id === payload.id);
     const updated = {
-      ...items[idx],
+      ...(existing || {}),
       ...payload,
       updatedAt: now,
     };
-    if (idx >= 0) items[idx] = updated;
-    else items.unshift(updated);
-    writeLocalItems(items);
+    const nextUpserted = overrides.upserted.filter((i) => i.id !== payload.id);
+    nextUpserted.unshift(updated);
+    const deletedKeys = overrides.deletedKeys.filter(
+      (k) => String(k) !== String(payload.id) && k !== updated.slug
+    );
+    writeLocalOverrides({ upserted: nextUpserted, deletedKeys });
     return { item: updated, mode: 'local' };
   }
 
   let candidate = slugifyText(payload.slug || payload.title || payload.destinationName);
   if (!candidate) candidate = `itinerary-${Date.now()}`;
   let suffix = 2;
-  while (items.some((i) => i.slug === candidate)) {
+  while (allItems.some((i) => i.slug === candidate)) {
     candidate = `${slugifyText(payload.slug || payload.title)}-${suffix}`;
     suffix++;
   }
 
-  const nextId = items.reduce((max, i) => Math.max(max, Number(i.id) || 0), 0) + 1;
+  const nextId = allItems.reduce((max, i) => Math.max(max, Number(i.id) || 0), 100) + 1;
   const created = {
     ...payload,
     id: nextId,
@@ -205,8 +306,10 @@ export async function saveItinerary(payload) {
     createdAt: now,
     updatedAt: now,
   };
-  items.unshift(created);
-  writeLocalItems(items);
+  writeLocalOverrides({
+    upserted: [created, ...overrides.upserted],
+    deletedKeys: overrides.deletedKeys,
+  });
   return { item: created, mode: 'local' };
 }
 
@@ -220,7 +323,14 @@ export async function deleteItinerary(id) {
     return true;
   }
 
-  const items = readLocalItems().filter((i) => i.id !== id);
-  writeLocalItems(items);
+  const seeds = getInitialLocalItineraries();
+  const seedMatch = seeds.find((s) => s.id === id);
+  const overrides = readLocalOverrides();
+  const nextUpserted = overrides.upserted.filter((i) => i.id !== id);
+  const nextDeleted = seedMatch
+    ? [...new Set([...overrides.deletedKeys, String(id), seedMatch.slug])]
+    : overrides.deletedKeys;
+
+  writeLocalOverrides({ upserted: nextUpserted, deletedKeys: nextDeleted });
   return true;
 }

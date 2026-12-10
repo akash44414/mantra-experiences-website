@@ -133,7 +133,7 @@ const DAY_KEYWORD_POOLS = [
     ],
   },
   {
-    pattern: /\b(leh|ladakh|pangong|nubra|khardung|shanti stupa|monastery|kaza|spiti|key monastery)\b/i,
+    pattern: /\b(leh|ladakh|pangong|nubra|khardung|shanti stupa|hemis|thiksey|diskit|alchi|kaza|spiti|key monastery)\b/i,
     images: [
       '/images/domestic-ladakh.webp',
       '/images/domestic-ladakh-gallery-2.webp',
@@ -412,14 +412,15 @@ export function resolveDayImagesForItinerary(days = [], item = {}) {
     const titleStr = String(day?.title || '');
     const detailStr = `${day?.summary || ''} ${slotText}`;
 
+    const isMultiRegion = !dest || dest.slug === 'india';
     const dayCandidates = [];
     for (const rule of DAY_KEYWORD_POOLS) {
-      if (rule.pattern.test(titleStr)) {
+      if (rule.pattern.test(titleStr) && (isMultiRegion || basePool.some((b) => rule.images.includes(b)) || /wedding|haldi|mehendi|sangeet|baraat|pheras|welcome desk/i.test(rule.pattern.source))) {
         rule.images.forEach((img) => dayCandidates.push(img));
       }
     }
     for (const rule of DAY_KEYWORD_POOLS) {
-      if (rule.pattern.test(detailStr)) {
+      if (rule.pattern.test(detailStr) && (isMultiRegion || basePool.some((b) => rule.images.includes(b)) || /wedding|haldi|mehendi|sangeet|baraat|pheras|welcome desk/i.test(rule.pattern.source))) {
         rule.images.forEach((img) => dayCandidates.push(img));
       }
     }

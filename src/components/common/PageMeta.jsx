@@ -20,6 +20,8 @@ export default function PageMeta({
   noIndex = false,
 }) {
   const { pathname } = useLocation();
+  const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true';
+  const shouldNoIndex = Boolean(noIndex || isDemoMode);
   const fullTitle = title
     ? title.includes(COMPANY.name)
       ? title
@@ -62,7 +64,7 @@ export default function PageMeta({
     <Helmet>
       <title>{fullTitle}</title>
       <meta name="description" content={metaDesc} />
-      {noIndex ? (
+      {shouldNoIndex ? (
         <meta name="robots" content="noindex, nofollow" />
       ) : (
         <link rel="canonical" href={canonicalUrl} />

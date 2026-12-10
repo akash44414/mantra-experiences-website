@@ -94,7 +94,7 @@ export default function ItineraryDetailPage({ isQuote = false }) {
     );
   }
 
-  if (!item) {
+  if (!item || (!isQuote && item.visibility === 'private')) {
     return (
       <>
         <PageMeta title="Itinerary Not Found" noIndex />

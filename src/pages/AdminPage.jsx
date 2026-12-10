@@ -12,6 +12,7 @@ import {
   Lock,
   LogOut,
   Plus,
+  RotateCcw,
   Sparkles,
   Trash2,
   UploadCloud,
@@ -29,7 +30,7 @@ import {
   deleteItinerary,
   fetchAllAdminItineraries,
   getBackendStatus,
-  LOCAL_PREVIEW_ADMIN_PASSWORD,
+  resetDemoData,
   saveItinerary,
 } from '../services/itinerariesApi';
 import './ItineraryPages.css';
@@ -107,7 +108,17 @@ export default function AdminPage() {
   const allDestinations = useMemo(() => getAllDestinations(), []);
   const coverImageOptions = useMemo(() => {
     const seen = new Set();
-    const list = [];
+    const list = [
+      { label: 'Wedding — Royal Palace Buyout', value: '/images/wedding-palace.webp' },
+      { label: 'Wedding — Coastal Beachfront', value: '/images/wedding-beach.webp' },
+      { label: 'Wedding — Himalayan Sanctuary', value: '/images/wedding-mountain.webp' },
+      { label: 'Wedding — Airport Welcome Desk', value: '/images/wedding-airport-welcome.jpg' },
+      { label: 'Wedding — Mehendi Afternoon', value: '/images/wedding-mehendi.jpg' },
+      { label: 'Wedding — Courtyard Haldi', value: '/images/wedding-haldi.jpg' },
+      { label: 'Wedding — Twilight Sangeet', value: '/images/wedding-sangeet.jpg' },
+      { label: 'Wedding — Baraat & Pheras', value: '/images/wedding-baraat-pheras.jpg' },
+    ];
+    list.forEach((opt) => seen.add(opt.value));
     for (const d of allDestinations) {
       if (d.heroImage && !seen.has(d.heroImage)) {
         seen.add(d.heroImage);
@@ -117,7 +128,12 @@ export default function AdminPage() {
     return list;
   }, [allDestinations]);
 
-  const [authState, setAuthState] = useState({ loading: true, authenticated: false, mode: 'local' });
+  const [authState, setAuthState] = useState({
+    loading: true,
+    authenticated: false,
+    mode: 'local',
+    demoLoginEnabled: false,
+  });
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
 
@@ -149,7 +165,12 @@ export default function AdminPage() {
 
   useEffect(() => {
     getBackendStatus().then((st) => {
-      setAuthState({ loading: false, authenticated: st.authenticated, mode: st.mode });
+      setAuthState({
+        loading: false,
+        authenticated: st.authenticated,
+        mode: st.mode,
+        demoLoginEnabled: Boolean(st.demoLoginEnabled),
+      });
       if (st.authenticated) {
         loadAdminItems();
       }
@@ -161,7 +182,12 @@ export default function AdminPage() {
     setLoginError('');
     try {
       const res = await adminLogin(password);
-      setAuthState({ loading: false, authenticated: true, mode: res.mode });
+      setAuthState({
+        loading: false,
+        authenticated: true,
+        mode: res.mode,
+        demoLoginEnabled: Boolean(res.demoLoginEnabled),
+      });
       setPassword('');
       await loadAdminItems();
     } catch (err) {
@@ -260,6 +286,8 @@ export default function AdminPage() {
       const payload = {
         ...editing,
         slug: editing.slug ? slugifyText(editing.slug) : slugifyText(editing.title),
+        specialCategories: Array.isArray(editing.specialCategories) ? editing.specialCategories : [],
+        specialCategoriesManual: true,
         isPublished: publishFlag,
       };
       const { item } = await saveItinerary(payload);
@@ -333,23 +361,27 @@ export default function AdminPage() {
 
       <section className="section section--ivory">
         <div className="container">
-          <div className="admin-mode-banner">
-            <div>
-              <span className="admin-mode-badge">
-                {authState.mode === 'php' ? 'Live cPanel MySQL API' : 'Local Browser Preview Mode'}
-              </span>{' '}
-              <span style={{ marginLeft: '0.5rem' }}>
-                {authState.mode === 'php'
-                  ? 'Changes save directly to your cPanel MySQL database and update the live site immediately.'
-                  : 'Running without cPanel PHP — changes save in your browser storage for testing.'}
-              </span>
+          {authState.mode === 'local' ? (
+            <div className="admin-mode-banner" role="status" aria-live="polite">
+              <div>
+                <span className="admin-mode-badge">Demo Mode</span>{' '}
+                <span style={{ marginLeft: '0.5rem' }}>
+                  Demo mode: data sirf is browser mein save hota hai.
+                </span>
+              </div>
+              {authState.authenticated && (
+                <button type="button" className="btn btn--outline-light btn--sm" onClick={handleLogout}>
+                  <LogOut size={14} /> Log Out
+                </button>
+              )}
             </div>
-            {authState.authenticated && (
-              <button type="button" className="btn btn--outline-light btn--sm" onClick={handleLogout}>
+          ) : authState.authenticated ? (
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1.25rem' }}>
+              <button type="button" className="btn btn--outline btn--sm" onClick={handleLogout}>
                 <LogOut size={14} /> Log Out
               </button>
-            )}
-          </div>
+            </div>
+          ) : null}
 
           {authState.loading ? (
             <p className="lead-copy">Checking portal status...</p>
@@ -363,11 +395,20 @@ export default function AdminPage() {
                 Enter your Mantra Admin Password to manage public packages and private client quotations.
               </p>
 
-              {authState.mode === 'local' && (
-                <p style={{ fontSize: '0.82rem', background: 'var(--color-ivory)', padding: '0.65rem 0.85rem', marginBottom: '1rem' }}>
-                  Local preview demo password: <strong>{LOCAL_PREVIEW_ADMIN_PASSWORD}</strong>
+              {authState.mode === 'local' && !authState.demoLoginEnabled ? (
+                <p
+                  style={{
+                    fontSize: '0.88rem',
+                    background: '#fff3e6',
+                    border: '1px solid rgba(242, 139, 24, 0.45)',
+                    color: '#7c3f00',
+                    padding: '0.75rem 0.9rem',
+                    marginBottom: '1rem',
+                  }}
+                >
+                  Admin login is disabled in demo mode because <code>VITE_DEMO_ADMIN_PASSWORD</code> is not set. Set it in your environment variables (e.g. Netlify Site Settings) to enable demo editing.
                 </p>
-              )}
+              ) : null}
 
               <div className="admin-field" style={{ marginBottom: '1rem' }}>
                 <label htmlFor="admin-password">Admin Password</label>
@@ -378,6 +419,7 @@ export default function AdminPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter admin password"
                   required
+                  disabled={authState.mode === 'local' && !authState.demoLoginEnabled}
                   style={{ width: '100%', padding: '0.75rem', border: '1px solid var(--color-border-strong)' }}
                 />
               </div>
@@ -386,7 +428,12 @@ export default function AdminPage() {
                 <p style={{ color: '#b43d3d', fontSize: '0.88rem', marginBottom: '1rem' }}>{loginError}</p>
               )}
 
-              <button type="submit" className="btn btn--primary" style={{ width: '100%' }}>
+              <button
+                type="submit"
+                className="btn btn--primary"
+                style={{ width: '100%' }}
+                disabled={authState.mode === 'local' && !authState.demoLoginEnabled}
+              >
                 Access Itinerary Portal
               </button>
             </form>
@@ -399,17 +446,35 @@ export default function AdminPage() {
                     {editing.title || 'Import or Create Itinerary'}
                   </h2>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn--outline btn--sm"
-                  onClick={() => {
-                    setEditing(null);
-                    setStatusMessage('');
-                    setErrorMessage('');
-                  }}
-                >
-                  ← Back to All Itineraries
-                </button>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--sm"
+                    disabled={saving}
+                    onClick={() => handleSave(true)}
+                  >
+                    {saving ? 'Saving...' : 'Save & Publish Live'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--outline btn--sm"
+                    disabled={saving}
+                    onClick={() => handleSave(false)}
+                  >
+                    Save Draft
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--outline btn--sm"
+                    onClick={() => {
+                      setEditing(null);
+                      setStatusMessage('');
+                      setErrorMessage('');
+                    }}
+                  >
+                    ← Back to All Itineraries
+                  </button>
+                </div>
               </div>
 
               {/* Drag & Drop + Copy-Paste Smart Importer */}
@@ -708,7 +773,11 @@ export default function AdminPage() {
                             const next = isSelected
                               ? activeList.filter((id) => id !== sp.id)
                               : [...activeList, sp.id];
-                            setEditing({ ...editing, specialCategories: next });
+                            setEditing({
+                              ...editing,
+                              specialCategories: next,
+                              specialCategoriesManual: true,
+                            });
                           }}
                         >
                           {isSelected ? '✓ ' : '+ '}
@@ -1307,19 +1376,38 @@ export default function AdminPage() {
                     Manage Packages &amp; Client Quotes
                   </h2>
                 </div>
-                <button
-                  type="button"
-                  className="btn btn--primary"
-                  onClick={() => {
-                    setEditing({ ...EMPTY_ITINERARY });
-                    setRawPaste('');
-                    setOpenSections(deriveAutoSections(null));
-                    setStatusMessage('');
-                    setErrorMessage('');
-                  }}
-                >
-                  <Plus size={16} /> Upload New Itinerary
-                </button>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                  {authState.mode === 'local' && (
+                    <button
+                      type="button"
+                      className="btn btn--outline"
+                      onClick={async () => {
+                        if (!window.confirm('Reset browser demo edits back to default seed data?')) {
+                          return;
+                        }
+                        resetDemoData();
+                        await loadAdminItems();
+                        setErrorMessage('');
+                        setStatusMessage('Demo data reset to default seed packages & quotes.');
+                      }}
+                    >
+                      <RotateCcw size={15} /> Reset demo data
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="btn btn--primary"
+                    onClick={() => {
+                      setEditing({ ...EMPTY_ITINERARY });
+                      setRawPaste('');
+                      setOpenSections(deriveAutoSections(null));
+                      setStatusMessage('');
+                      setErrorMessage('');
+                    }}
+                  >
+                    <Plus size={16} /> Upload New Itinerary
+                  </button>
+                </div>
               </div>
 
               {statusMessage && (
@@ -1383,9 +1471,11 @@ export default function AdminPage() {
                           <span className="admin-pill">
                             {item.isPublished ? 'Published' : 'Draft'}
                           </span>
-                          {(item.specialCategories?.length
-                            ? item.specialCategories
-                            : detectSpecialCategoriesFromFields(item)
+                          {(item.specialCategoriesManual
+                            ? (Array.isArray(item.specialCategories) ? item.specialCategories : [])
+                            : (item.specialCategories?.length
+                                ? item.specialCategories
+                                : detectSpecialCategoriesFromFields(item))
                           )
                             .map((cid) => {
                               const label = SPECIAL_PACKAGES.find((sp) => sp.id === cid)?.title;
@@ -1431,10 +1521,11 @@ export default function AdminPage() {
                           type="button"
                           className="btn btn--navy btn--sm"
                           onClick={() => {
-                            const resolvedSpecials =
-                              Array.isArray(item.specialCategories) && item.specialCategories.length > 0
-                                ? item.specialCategories
-                                : detectSpecialCategoriesFromFields(item);
+                            const resolvedSpecials = item.specialCategoriesManual
+                              ? (Array.isArray(item.specialCategories) ? item.specialCategories : [])
+                              : (Array.isArray(item.specialCategories) && item.specialCategories.length > 0
+                                  ? item.specialCategories
+                                  : detectSpecialCategoriesFromFields(item));
                             setEditing({ ...item, specialCategories: resolvedSpecials });
                             setRawPaste(item.rawText || '');
                             setOpenSections(deriveAutoSections(item));

@@ -1,7 +1,31 @@
 import { DOMESTIC_DESTINATIONS } from './destinationsDomestic';
 import { OUTBOUND_DESTINATIONS } from './destinationsOutbound';
 import { INBOUND_COUNTRIES, INDIA_INBOUND_SUBDESTINATIONS } from './destinationsInbound';
+import { DOMESTIC_INBOUND_GUIDES } from './guidesDomesticInbound';
+import { OUTBOUND_GUIDES } from './guidesOutbound';
 import { normalizeRoutePath } from '../config/site';
+
+const GUIDE_ENRICHMENTS = {
+  ...DOMESTIC_INBOUND_GUIDES,
+  ...OUTBOUND_GUIDES,
+};
+
+function enrichDestination(dest) {
+  if (!dest) return dest;
+  const extra = GUIDE_ENRICHMENTS[dest.slug];
+  if (!extra) return dest;
+  return {
+    ...dest,
+    sampleItinerary:
+      Array.isArray(dest.sampleItinerary) && dest.sampleItinerary.length > 0
+        ? dest.sampleItinerary
+        : extra.sampleItinerary || [],
+    faqs:
+      Array.isArray(dest.faqs) && dest.faqs.length > 0
+        ? dest.faqs
+        : extra.faqs || [],
+  };
+}
 
 export function getAllDestinations() {
   return [
@@ -9,7 +33,7 @@ export function getAllDestinations() {
     ...OUTBOUND_DESTINATIONS,
     ...INBOUND_COUNTRIES,
     ...INDIA_INBOUND_SUBDESTINATIONS,
-  ];
+  ].map(enrichDestination);
 }
 
 export function getDestinationByCategoryAndSlug(category, slug) {

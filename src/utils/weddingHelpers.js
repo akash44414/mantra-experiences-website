@@ -19,7 +19,7 @@ export function isWeddingItinerary(item) {
 export function subscribeItinerarySync(onSync) {
   if (typeof window === 'undefined') return () => {};
   const handleStorage = (e) => {
-    if (!e || !e.key || e.key === 'mantra_itineraries_v3') {
+    if (!e || !e.key || e.key === 'mantra_demo_overrides_v1' || e.key === 'mantra_itineraries_v3') {
       onSync();
     }
   };
@@ -30,10 +30,12 @@ export function subscribeItinerarySync(onSync) {
   };
   window.addEventListener('storage', handleStorage);
   window.addEventListener('focus', onSync);
+  window.addEventListener('mantra:itineraries-changed', onSync);
   document.addEventListener('visibilitychange', handleVisibility);
   return () => {
     window.removeEventListener('storage', handleStorage);
     window.removeEventListener('focus', onSync);
+    window.removeEventListener('mantra:itineraries-changed', onSync);
     document.removeEventListener('visibilitychange', handleVisibility);
   };
 }
